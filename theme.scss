@@ -5,13 +5,20 @@
 
 /*-- scss:rules --*/
 
-/* ---------- Project colours: Lichen gold ---------- */
+/* ---------- Project colours: Forest green, Flipped style ---------- */
 :root {
-  --eb-accent: #94661a;
-  --eb-accent-2: #d9a441;
-  --eb-accent-light: #f0c674;
-  --eb-hero-glow: rgba(217, 164, 65, 0.28);
-  --eb-hero-shade: 16, 32, 24;
+  --eb-accent: #126F00;
+  --eb-accent-2: #D0ACFD;
+  --eb-accent-light: #21C900;
+  --eb-pop: #D0ACFD;
+  --eb-hero-glow: rgba(208, 172, 253, 0.22);
+  /* Flipped style: ink hero, lavender accent words, green button, bright green stripe */
+  --eb-hero-shade: 17, 17, 17;
+  --eb-hero-ink: #ffffff;
+  --eb-hero-accent: var(--eb-pop);
+  --eb-hero-btn: var(--eb-accent);
+  --eb-hero-btn-ink: #ffffff;
+  --eb-stripe: var(--eb-accent-light);
 }
 
 /* ---------- Spacing ---------- */
@@ -22,7 +29,7 @@ html { scroll-padding-top: 70px; }
 
 /* Thin dark gaps so the yearly stripes read as stripes */
 .hero-full .hero-bg rect {
-  stroke: rgba(16, 32, 24, 0.9);
+  stroke: rgba(17, 17, 17, 0.9);
   stroke-width: 3px;
   vector-effect: non-scaling-stroke;
 }
@@ -30,15 +37,15 @@ html { scroll-padding-top: 70px; }
 /* On phones the text runs the full width, so keep the overlay darker throughout */
 @media (max-width: 700px) {
   .hero-full::before {
-    background: linear-gradient(100deg, rgba(16, 32, 24, 0.94) 0%, rgba(16, 32, 24, 0.86) 60%, rgba(16, 32, 24, 0.72) 100%);
+    background: linear-gradient(100deg, rgba(17, 17, 17, 0.94) 0%, rgba(17, 17, 17, 0.86) 60%, rgba(17, 17, 17, 0.72) 100%);
   }
 }
 
-/* ---------- Stat boxes: lichen golds, tomato for the most claimed range ---------- */
-.stat-box:nth-child(1) { border-top-color: #94661a; }
-.stat-box:nth-child(2) { border-top-color: #d9a441; }
+/* ---------- Stat boxes: forest green, lavender, bright green; tomato for the most claimed range ---------- */
+.stat-box:nth-child(1) { border-top-color: #126F00; }
+.stat-box:nth-child(2) { border-top-color: #D0ACFD; }
 .stat-box:nth-child(3) { border-top-color: #FF5A36; }
-.stat-box:nth-child(4) { border-top-color: #5e400f; }
+.stat-box:nth-child(4) { border-top-color: #21C900; }
 .stat-box p { margin: 0; }
 
 /* ---------- Notes, figures, and map ---------- */
@@ -47,7 +54,7 @@ html { scroll-padding-top: 70px; }
   color: #111111;
   background: #ffffff;
   border: 2px solid #111111;
-  border-left: 8px solid #FFD23F;
+  border-left: 8px solid #D0ACFD;
   padding: 0.7rem 1rem;
   margin: 1rem 0 1.5rem;
 }

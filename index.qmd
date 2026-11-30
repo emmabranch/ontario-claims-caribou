@@ -28,9 +28,9 @@ fmt_num <- function(x, round_to = 0) format(round(x, round_to), big.mark = ",", 
 # Hero background: one stripe per year, brighter where a larger share of
 # newly staked land fell inside caribou range
 yrs <- arrange(by_year, issue_year)
-stripe_pal <- colorNumeric(c("#3b2a12", "#94661a", "#f0c674"),
+stripe_pal <- colorNumeric(c("#0b2a06", "#126F00", "#21C900"),
                            domain = range(yrs$pct_area_in_ranges, na.rm = TRUE),
-                           na.color = "#3b2a12")
+                           na.color = "#0b2a06")
 n_yrs <- nrow(yrs)
 w <- 1000 / n_yrs
 stripe_rects <- sprintf('<rect x="%.2f" y="0" width="%.2f" height="26" fill="%s"></rect>',
