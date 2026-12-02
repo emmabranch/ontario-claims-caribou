@@ -12,6 +12,9 @@ library(here)
 
 overlap <- read_csv(here("outputs", "tables", "range_overlap.csv"), show_col_types = FALSE)
 by_year <- read_csv(here("outputs", "tables", "staking_by_year.csv"), show_col_types = FALSE)
+cox     <- read_csv(here("outputs", "tables", "analysis_survival_cox.csv"), show_col_types = FALSE)
+cox_crude <- filter(cox, model == "Crude")
+cox_strat <- filter(cox, model != "Crude")
 
 all_ranges <- filter(overlap, range_name == "All ranges")
 top_range  <- overlap |> filter(range_name != "All ranges") |> slice_max(pct_claimed, n = 1)
@@ -165,6 +168,12 @@ The `r top_range$range_name` range has the highest share under claim. Missisa, w
 Counting claims that have since lapsed as well as active ones, area staked per year peaked in 2023. In most years about 40 to 46% of staked land fell inside caribou range, rising to 53% in 2021 and `r round(pct_2025)`% in 2025.
 
 ![Area staked each year from 2018 to 2026, split into inside and outside caribou ranges. Staking peaked in 2023, and 60% of land staked in 2025 fell inside caribou range.](outputs/figures/fig2_staking_by_year.png){fig-alt="Stacked bar chart of area staked per year, inside and outside caribou ranges, 2018 to 2026."}
+
+## How long are claims kept?
+
+Claims staked inside caribou range are kept for longer than claims elsewhere in Ontario. Following every claim staked since April 2018 to the date it was cancelled, the median time to cancellation was `r round(cox_crude$median_inside_years, 1)` years inside caribou range and `r round(cox_crude$median_outside_years, 1)` years outside. Claims inside caribou range were cancelled more slowly (hazard ratio `r sprintf("%.2f", cox_crude$hazard_ratio)`, or `r sprintf("%.2f", cox_strat$hazard_ratio)` when compared only with claims staked in the same year).
+
+This describes where claims are held longer. It does not show that caribou range is the reason: the comparison is not adjusted for location or for who holds the claims. See the [Analysis](analysis.qmd#how-long-are-claims-kept) page for the method, the survival curves, and the limitations.
 
 ## About this project
 
