@@ -3,6 +3,7 @@ project:
   output-dir: _site
   render:
     - index.qmd
+    - analysis.qmd
     - methods.qmd
   resources:
     - outputs/maps/ontario_claims_caribou_map.pdf
@@ -19,6 +20,8 @@ website:
     left:
       - href: index.qmd
         text: Findings
+      - href: analysis.qmd
+        text: Analysis
       - href: methods.qmd
         text: Methods and data
     right:

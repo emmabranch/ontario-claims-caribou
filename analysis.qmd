@@ -1,0 +1,163 @@
+---
+title: "Analysis"
+subtitle: "A trend test, a staking rate ratio, a sensitivity analysis, and a survival analysis of claim persistence"
+---
+
+```{r}
+#| label: setup
+#| include: false
+library(dplyr)
+library(tidyr)
+library(readr)
+library(ggplot2)
+library(scales)
+library(here)
+source(here("R", "theme_eb.R"))
+eb_use("ontario-claims-caribou")
+
+tab <- function(f) read_csv(here("outputs", "tables", f), show_col_types = FALSE)
+trend   <- tab("analysis_share_trend.csv")
+rr      <- tab("analysis_rate_ratio.csv")
+sens    <- tab("analysis_sensitivity_overlap.csv")
+km      <- tab("analysis_survival_km.csv")
+cox     <- tab("analysis_survival_cox.csv")
+by_year <- tab("staking_by_year.csv")
+
+# Project colours: forest green (main), lavender (pop), bright green (light)
+proj_green <- "#126F00"; proj_lilac <- "#D0ACFD"; ink <- eb_col$ink; muted <- eb_col$muted
+
+f1 <- function(x) formatC(x, format = "f", digits = 1)
+f2 <- function(x) formatC(x, format = "f", digits = 2)
+ci <- function(lo, hi, f = f2) paste0(f(lo), " to ", f(hi))
+pval <- function(p) if (p < 0.001) "p < 0.001" else paste0("p = ", formatC(p, format = "f", digits = 3))
+sig <- function(lo, hi) lo > 1 | hi < 1
+tr_main <- trend |> filter(startsWith(analysis, "Main"))
+rr_pool <- rr |> filter(analysis != "By year")
+rr_year <- rr |> filter(analysis == "By year")
+```
+
+This page applies four standard methods from epidemiology to the claims data used on the [Findings](index.qmd) page. The counts are claims staked from 10 April 2018 onwards, active and cancelled, as in the staking trends. Code: `R/05_analysis.R`. As elsewhere on this site, a mining claim is not a mine, and staking is not impact.
+
+## 1. Is the share staked inside caribou range changing?
+
+The share of each year's claims that fell inside caribou range was modelled with **quasi-binomial regression**, which allows for claims being staked in blocks rather than one at a time. The main analysis uses the full years 2019 to 2025.
+
+```{r}
+#| label: share-plot
+#| fig-height: 4.2
+#| fig-width: 9
+#| fig-alt: "Share of claims staked each year that fell inside caribou range, 2018 to 2026."
+sp <- rr_year |> mutate(type = if_else(partial_year, "Partial year", "Full year"))
+ggplot(sp, aes(factor(issue_year), pct_inside / 100)) +
+  geom_col(aes(fill = type), colour = ink, linewidth = 0.3, width = 0.7) +
+  geom_text(aes(label = paste0(round(pct_inside), "%")), vjust = -0.5, size = 3.4, colour = ink) +
+  scale_fill_manual(NULL, values = c("Full year" = proj_green, "Partial year" = proj_lilac)) +
+  scale_y_continuous("Share of claims staked inside caribou range", labels = percent,
+                     limits = c(0, 0.75), expand = expansion(mult = c(0, 0.02))) +
+  labs(x = NULL, caption = "2018 starts on 10 April (MLAS launch). 2026 runs to the download date.") +
+  theme_eb() +
+  theme(legend.position = "top", legend.justification = "left")
+```
+
+- **2019 to 2025:** the odds of a claim being staked inside caribou range changed by a factor of `r f2(tr_main$odds_ratio_per_year)` per year (95% CI `r ci(tr_main$lower, tr_main$upper)`, `r pval(tr_main$p_value)`), which is `r if (sig(tr_main$lower, tr_main$upper)) "statistically significant" else "not statistically significant"`.
+- The sensitivity analyses in the table below repeat the test with the partial years added, and without 2025, to see how much the result depends on the most recent year.
+
+```{r}
+#| label: trend-table
+knitr::kable(trend |> transmute(Analysis = analysis, Years = years,
+                                `Odds ratio per year (95% CI)` = paste0(f2(odds_ratio_per_year), " (", ci(lower, upper), ")"),
+                                `p-value` = vapply(p_value, pval, character(1))),
+             align = "llrr")
+```
+
+## 2. Is caribou range staked more or less intensively than the rest of Ontario?
+
+The **staking rate** is the number of claims staked per 1,000 km² of land. The **rate ratio** compares the rate inside the 14 caribou ranges with the rate in the rest of Ontario. A ratio above 1 means caribou range was staked more intensively per unit area.
+
+```{r}
+#| label: rr-plot
+#| fig-height: 4
+#| fig-width: 9
+#| fig-alt: "Staking rate ratio, inside caribou range compared with the rest of Ontario, for each year from 2018 to 2026 with 95 percent confidence intervals."
+ggplot(rr_year, aes(factor(issue_year), rate_ratio)) +
+  geom_hline(yintercept = 1, colour = muted) +
+  geom_hline(yintercept = rr_pool$rate_ratio, colour = proj_green, linetype = "dashed") +
+  geom_errorbar(aes(ymin = lower, ymax = upper), width = 0.2, colour = ink) +
+  geom_point(aes(fill = partial_year), shape = 21, size = 3.4, colour = ink) +
+  scale_fill_manual(NULL, values = c(`FALSE` = proj_green, `TRUE` = proj_lilac),
+                    labels = c(`FALSE` = "Full year", `TRUE` = "Partial year")) +
+  scale_y_log10("Rate ratio, inside vs outside (log scale)") +
+  labs(x = NULL, caption = "Dashed line: pooled rate ratio, 2019 to 2025. Bars: 95% confidence interval for each year.") +
+  theme_eb() +
+  theme(legend.position = "top", legend.justification = "left")
+```
+
+- Pooled over 2019 to 2025, claims were staked at `r f2(rr_pool$rate_ratio)` times the rate per unit area inside caribou range as in the rest of Ontario (95% CI `r ci(rr_pool$lower, rr_pool$upper)`, quasi-Poisson regression with year effects), which is `r if (sig(rr_pool$lower, rr_pool$upper)) "statistically significant" else "not statistically significant"`. Most of the variation is between years: the rate ratio was above 1.4 in `r paste(rr_year$issue_year[!rr_year$partial_year & rr_year$rate_ratio > 1.4], collapse = " and ")`, and below 1 in `r paste(rr_year$issue_year[!rr_year$partial_year & rr_year$upper < 1], collapse = " and ")`.
+- The yearly ratios ranged from `r f2(min(rr_year$rate_ratio[!rr_year$partial_year]))` to `r f2(max(rr_year$rate_ratio[!rr_year$partial_year]))` in the full years.
+- "The rest of Ontario" includes land that cannot be staked, such as private land, parks, and First Nations reserves, and probably some water (verify), so its rate is lower than the rate on open Crown land. The ratio compares caribou range with the province as a whole, not with land available for staking. The yearly intervals also treat claims as independent, so they are narrower than they should be; the pooled estimate allows for this.
+
+## 3. Sensitivity analysis
+
+The main overlap results exclude Ontario's "Discontinuous Distribution" zone, where caribou occur in scattered, smaller groups (see [Methods and data](methods.qmd)). This repeats the overlap with that zone included.
+
+```{r}
+#| label: sens-table
+knitr::kable(sens |> transmute(Area = analysis,
+                               `Area (km²)` = comma(round(area_km2)),
+                               `Under active claim (km²)` = comma(round(claimed_km2)),
+                               `Share under claim` = paste0(f1(pct_claimed), "%")),
+             align = "lrrr")
+```
+
+```{r}
+#| label: sens-text
+s_main <- sens |> filter(startsWith(analysis, "Main"))
+s_all  <- sens |> filter(startsWith(analysis, "Sensitivity"))
+s_dis  <- sens |> filter(startsWith(analysis, "Discontinuous"))
+```
+
+- Including the zone changes the share of caribou habitat under active claim from `r f1(s_main$pct_claimed)`% to `r f1(s_all$pct_claimed)`%. The zone on its own has `r f1(s_dis$pct_claimed)`% under claim.
+- The trend test in section 1 was also repeated with the partial years 2018 and 2026 included, and with 2025 left out (see the table in section 1).
+
+## 4. How long are claims kept?
+
+A **survival analysis** follows each claim from the day it was staked until it was cancelled. Claims still active on the download date are **censored**: we know they lasted at least that long. The Kaplan-Meier curves show the proportion still active over time, and a **Cox proportional hazards model** compares the rate of cancellation inside and outside caribou range.
+
+```{r}
+#| label: km-plot
+#| fig-height: 4.6
+#| fig-width: 9
+#| fig-alt: "Kaplan-Meier curves of the proportion of claims still active by years since staking, inside and outside caribou range."
+ggplot(km, aes(years, still_active, colour = where, fill = where)) +
+  geom_ribbon(aes(ymin = lower, ymax = upper), alpha = 0.2, colour = NA) +
+  geom_step(linewidth = 1) +
+  geom_hline(yintercept = 0.5, linetype = "dashed", colour = muted, linewidth = 0.4) +
+  scale_colour_manual(NULL, values = c("Inside caribou range" = proj_green, "Outside caribou range" = ink)) +
+  scale_fill_manual(NULL, values = c("Inside caribou range" = proj_green, "Outside caribou range" = ink)) +
+  scale_x_continuous("Years since staking", breaks = 0:8) +
+  scale_y_continuous("Proportion of claims still active", labels = percent, limits = c(0, 1)) +
+  labs(caption = "Kaplan-Meier estimates with 95% confidence intervals. Dashed line: 50%.") +
+  theme_eb() +
+  theme(legend.position = "top", legend.justification = "left")
+```
+
+```{r}
+#| label: cox-text
+c_crude <- cox |> filter(model == "Crude")
+c_strat <- cox |> filter(model != "Crude")
+med_txt <- function(x) if (is.na(x)) "not reached" else paste(f1(x), "years")
+hr_txt  <- function(x) paste0(f2(x$hazard_ratio), " (95% CI ", ci(x$lower, x$upper), ")")
+```
+
+- `r comma(c_crude$n_claims)` claims were followed, of which `r comma(c_crude$n_cancelled)` were cancelled by the download date.
+- Median time to cancellation: inside caribou range `r med_txt(c_crude$median_inside_years)`, outside `r med_txt(c_crude$median_outside_years)`.
+- Hazard ratio for cancellation, inside vs outside caribou range: `r hr_txt(c_crude)` crude, and `r hr_txt(c_strat)` when claims are only compared with others staked in the same year. A hazard ratio below 1 means claims inside caribou range were cancelled more slowly, and so held for longer.
+- The proportional hazards test gives `r pval(c_crude$ph_test_p)`. `r if (c_crude$ph_test_p < 0.05) "So the ratio is not constant over time, and the hazard ratio is an average over the follow-up period; the curves show how the difference changes." else "There is no evidence that the ratio changes over time."`
+- Claims are often staked and dropped in blocks, so they are not independent, and the intervals are narrower than they should be.
+
+## Limitations
+
+- These analyses use the same unofficial OGSEarth snapshot as the rest of the site, with the limitations listed on [Methods and data](methods.qmd).
+- Staking dates before the 2018 MLAS conversion cannot be recovered, so all trends start in 2018.
+- Each claim is assigned to the range containing a point inside it. Claims crossing a range boundary count once, on one side.
+- Nothing here measures impact on caribou. These are patterns in exploration rights.
