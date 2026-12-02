@@ -84,6 +84,13 @@
     "text": "How has staking changed?\nCounting claims that have since lapsed as well as active ones, area staked per year peaked in 2023. In most years about 40 to 46% of staked land fell inside caribou range, rising to 53% in 2021 and 60% in 2025.\n\n\n\nArea staked each year from 2018 to 2026, split into inside and outside caribou ranges. Staking peaked in 2023, and 60% of land staked in 2025 fell inside caribou range."
   },
   {
+    "objectID": "index.html#how-long-are-claims-kept",
+    "href": "index.html#how-long-are-claims-kept",
+    "title": "Ontario mining claims and caribou. How much of Ontario’s caribou range is staked for mining?",
+    "section": "How long are claims kept?",
+    "text": "How long are claims kept?\nClaims staked inside caribou range are kept for longer than claims elsewhere in Ontario. Following every claim staked since April 2018 to the date it was cancelled, the median time to cancellation was 3.9 years inside caribou range and 2.6 years outside. Claims inside caribou range were cancelled more slowly (hazard ratio 0.70, or 0.75 when compared only with claims staked in the same year).\nThis describes where claims are held longer. It does not show that caribou range is the reason: the comparison is not adjusted for location or for who holds the claims. See the Analysis page for the method, the survival curves, and the limitations."
+  },
+  {
     "objectID": "index.html#about-this-project",
     "href": "index.html#about-this-project",
     "title": "Ontario mining claims and caribou. How much of Ontario’s caribou range is staked for mining?",
@@ -123,13 +130,13 @@
     "href": "analysis.html#how-long-are-claims-kept",
     "title": "Analysis",
     "section": "4. How long are claims kept?",
-    "text": "4. How long are claims kept?\nA survival analysis follows each claim from the day it was staked until it was cancelled. Claims still active on the download date are censored: we know they lasted at least that long. The Kaplan-Meier curves show the proportion still active over time, and a Cox proportional hazards model compares the rate of cancellation inside and outside caribou range.\n\n\n\n\n\n\n\n\n\n\n498,841 claims were followed, of which 212,074 were cancelled by the download date.\nMedian time to cancellation: inside caribou range 3.9 years, outside 2.6 years.\nHazard ratio for cancellation, inside vs outside caribou range: 0.70 (95% CI 0.69 to 0.70) crude, and 0.75 (95% CI 0.74 to 0.75) when claims are only compared with others staked in the same year. A hazard ratio below 1 means claims inside caribou range were cancelled more slowly, and so held for longer.\nThe proportional hazards test gives p &lt; 0.001. So the ratio is not constant over time, and the hazard ratio is an average over the follow-up period; the curves show how the difference changes.\nClaims are often staked and dropped in blocks, so they are not independent, and the intervals are narrower than they should be."
+    "text": "4. How long are claims kept?\nA survival analysis follows each claim from the day it was staked until it was cancelled. Claims still active on the download date are censored: we know they lasted at least that long. The Kaplan-Meier curves show the proportion still active over time, and a Cox proportional hazards model compares the rate of cancellation inside and outside caribou range.\n\n\n\n\n\n\n\n\n\n\n498,841 claims were followed, of which 212,074 were cancelled by the download date.\nMedian time to cancellation: inside caribou range 3.9 years, outside 2.6 years.\nHazard ratio for cancellation, inside vs outside caribou range: 0.70 (95% CI 0.69 to 0.70) crude, and 0.75 (95% CI 0.74 to 0.75) when claims are only compared with others staked in the same year. A hazard ratio below 1 means claims inside caribou range were cancelled more slowly, and so held for longer.\nThe proportional hazards test gives p &lt; 0.001. So the ratio is not constant over time, and the hazard ratio is an average over the follow-up period; the curves show how the difference changes.\nClaims are often staked and dropped in blocks, so they are not independent, and the intervals are narrower than they should be.\nThis is a description, not a cause. The comparison is not adjusted for where claims are or who holds them. Caribou range covers much of the remote north, where access and exploration costs differ from the south, and holder names were removed from this data, so the longer holding time may reflect location, access, or the type of holder rather than caribou range itself."
   },
   {
     "objectID": "analysis.html#limitations",
     "href": "analysis.html#limitations",
     "title": "Analysis",
     "section": "Limitations",
-    "text": "Limitations\n\nThese analyses use the same unofficial OGSEarth snapshot as the rest of the site, with the limitations listed on Methods and data.\nStaking dates before the 2018 MLAS conversion cannot be recovered, so all trends start in 2018.\nEach claim is assigned to the range containing a point inside it. Claims crossing a range boundary count once, on one side.\nNothing here measures impact on caribou. These are patterns in exploration rights."
+    "text": "Limitations\n\nThese analyses use the same unofficial OGSEarth snapshot as the rest of the site, with the limitations listed on Methods and data.\nStaking dates before the 2018 MLAS conversion cannot be recovered, so all trends start in 2018.\nEach claim is assigned to the range containing a point inside it. Claims crossing a range boundary count once, on one side.\nNone of the comparisons are adjusted for location, access, or claim holder, so differences between inside and outside caribou range are descriptive.\nNothing here measures impact on caribou. These are patterns in exploration rights."
   }
 ]
