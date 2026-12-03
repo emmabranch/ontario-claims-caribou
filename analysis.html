@@ -108,8 +108,16 @@ ul.task-list li input[type="checkbox"] {
 <span class="menu-text">Findings</span></a>
   </li>  
   <li class="nav-item">
+    <a class="nav-link" href="./staking-map.html"> 
+<span class="menu-text">Staking map</span></a>
+  </li>  
+  <li class="nav-item">
     <a class="nav-link active" href="./analysis.html" aria-current="page"> 
 <span class="menu-text">Analysis</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./resources.html"> 
+<span class="menu-text">Resources</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./methods.html"> 
@@ -295,13 +303,122 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 <ul>
-<li>498,841 claims were followed, of which 212,074 were cancelled by the download date.</li>
-<li>Median time to cancellation: inside caribou range 3.9 years, outside 2.6 years.</li>
-<li>Hazard ratio for cancellation, inside vs outside caribou range: 0.70 (95% CI 0.69 to 0.70) crude, and 0.75 (95% CI 0.74 to 0.75) when claims are only compared with others staked in the same year. A hazard ratio below 1 means claims inside caribou range were cancelled more slowly, and so held for longer.</li>
-<li>The proportional hazards test gives p &lt; 0.001. So the ratio is not constant over time, and the hazard ratio is an average over the follow-up period; the curves show how the difference changes.</li>
-<li>Claims are often staked and dropped in blocks, so they are not independent, and the intervals are narrower than they should be.</li>
-<li><strong>This is a description, not a cause.</strong> The comparison is not adjusted for where claims are or who holds them. Caribou range covers much of the remote north, where access and exploration costs differ from the south, and holder names were removed from this data, so the longer holding time may reflect location, access, or the type of holder rather than caribou range itself.</li>
+<li><p>498,841 claims were followed, of which 212,074 were cancelled by the download date.</p></li>
+<li><p>Median time to cancellation: inside caribou range 3.9 years, outside 2.6 years.</p></li>
+<li><p>Hazard ratio for cancellation, inside vs outside caribou range: 0.70 (95% CI 0.69 to 0.70) crude, and 0.75 (95% CI 0.74 to 0.75) when claims are only compared with others staked in the same year. A hazard ratio below 1 means claims inside caribou range were cancelled more slowly, and so held for longer.</p></li>
+<li><p>The proportional hazards test gives p &lt; 0.001. So the ratio is not constant over time, and the hazard ratio is an average over the follow-up period; the curves show how the difference changes.</p></li>
+<li><p>Claims are often staked and dropped in blocks, so they are not independent, and the intervals are narrower than they should be.</p></li>
+<li><p><strong>This is a description, not a cause.</strong> The comparison is not adjusted for where claims are or who holds them. Caribou range covers much of the remote north, where access and exploration costs differ from the south, and holder names were removed from this data, so the longer holding time may reflect location, access, or the type of holder rather than caribou range itself.</p></li>
 </ul>
+<section id="by-caribou-range" class="level3">
+<h3 class="anchored" data-anchor-id="by-caribou-range">By caribou range</h3>
+<p>The same Kaplan-Meier curves for each range show whether the overall difference comes from one or two ranges or is spread across them. Ranges with few claims have short, step-like curves and should be read with care.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="analysis_files/figure-html/km-by-range-1.png" class="img-fluid figure-img" alt="Kaplan-Meier curves of the proportion of claims still active by years since staking, one small panel for each of the 14 caribou ranges, with the curve for claims outside caribou range repeated in each panel for comparison." width="960"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 27%">
+<col style="width: 21%">
+<col style="width: 51%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Range</th>
+<th style="text-align: right;">Claims followed</th>
+<th style="text-align: right;">Median years to cancellation (95% CI)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Spirit</td>
+<td style="text-align: right;">21,128</td>
+<td style="text-align: right;">7.0 (7.0 to 7.0)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Lake Superior Coast</td>
+<td style="text-align: right;">2,118</td>
+<td style="text-align: right;">5.8 (4.0 to 6.4)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Kinloch</td>
+<td style="text-align: right;">14,863</td>
+<td style="text-align: right;">5.0 (5.0 to 5.0)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Sydney</td>
+<td style="text-align: right;">13,812</td>
+<td style="text-align: right;">4.0 (4.0 to 4.0)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Churchill</td>
+<td style="text-align: right;">22,668</td>
+<td style="text-align: right;">4.0 (3.1 to 4.0)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Ozhiski</td>
+<td style="text-align: right;">19,892</td>
+<td style="text-align: right;">3.0 (3.0 to 3.0)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Nipigon</td>
+<td style="text-align: right;">33,765</td>
+<td style="text-align: right;">2.0 (2.0 to 2.0)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Brightsand</td>
+<td style="text-align: right;">11,973</td>
+<td style="text-align: right;">2.0 (2.0 to 2.0)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Kesagami</td>
+<td style="text-align: right;">27,938</td>
+<td style="text-align: right;">2.0 (2.0 to 2.0)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Berens</td>
+<td style="text-align: right;">6,612</td>
+<td style="text-align: right;">2.0 (2.0 to 2.0)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Swan</td>
+<td style="text-align: right;">1,523</td>
+<td style="text-align: right;">2.0 (2.0 to 2.0)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Pagwachuan</td>
+<td style="text-align: right;">5,804</td>
+<td style="text-align: right;">2.0 (2.0 to 2.0)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">James Bay</td>
+<td style="text-align: right;">1,014</td>
+<td style="text-align: right;">2.0 (2.0 to 2.0)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Missisa</td>
+<td style="text-align: right;">61,738</td>
+<td style="text-align: right;">not reached</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<ul>
+<li>The median for claims outside caribou range is 2.6 years. A range whose median is “not reached” still has more than half its claims active.</li>
+<li><strong>The overall difference is concentrated in a few ranges.</strong> Claims were held longer than outside caribou range in 7 of the 14 ranges (Sydney, Churchill, Missisa, Lake Superior Coast, Kinloch, Ozhiski, and Spirit). In the other 7, the median was no longer than outside.</li>
+<li><strong>Missisa</strong> has a median that is not yet reached, and accounts for 25% of the claims followed in caribou range, so it has a large influence on the overall comparison.</li>
+<li>Medians fall on whole numbers of years because cancellations cluster on claim anniversaries.</li>
+</ul>
+</section>
 </section>
 <section id="limitations" class="level2">
 <h2 class="anchored" data-anchor-id="limitations">Limitations</h2>

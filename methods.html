@@ -143,8 +143,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span class="menu-text">Findings</span></a>
   </li>  
   <li class="nav-item">
+    <a class="nav-link" href="./staking-map.html"> 
+<span class="menu-text">Staking map</span></a>
+  </li>  
+  <li class="nav-item">
     <a class="nav-link" href="./analysis.html"> 
 <span class="menu-text">Analysis</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./resources.html"> 
+<span class="menu-text">Resources</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link active" href="./methods.html" aria-current="page"> 
@@ -268,6 +276,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="even">
 <td>8</td>
+<td><code>R/06_resources.R</code></td>
+<td>R</td>
+<td>Hexagon staking map data, range-by-range summary and survival curves, and the downloadable survival chart</td>
+</tr>
+<tr class="odd">
+<td>9</td>
 <td><code>qgis/ontario_claims_caribou.qgz</code></td>
 <td>QGIS</td>
 <td>Styled map and print layout</td>
@@ -294,7 +308,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> R/02_overlap_analysis.R</span>
 <span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> R/03_staking_trends.R</span>
 <span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> R/04_figures.R</span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> R/05_analysis.R</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> R/05_analysis.R</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> R/06_resources.R</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Raw and processed data are not committed (see <code>.gitignore</code>); the scripts recreate them. Claims change daily, so a new run will reflect the claims on the day you download them. Every run appends to <code>data/raw/download_log.csv</code>, so results can always be matched to a dated snapshot.</p>
 </section>
 <section id="data" class="level2">

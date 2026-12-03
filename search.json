@@ -4,21 +4,21 @@
     "href": "methods.html",
     "title": "Methods and data",
     "section": "",
-    "text": "Step\nScript\nLanguage\nWhat it does\n\n\n\n\n1\npython/01_download_data.py\nPython\nScrapes the OGSEarth page for the current claims download links (with fallbacks), downloads and unzips all sources, and logs URL, date, size, and SHA-256 fingerprint\n\n\n2\npython/02_prepare_data.py\nPython\nCleans and standardises layers, applies data quality filters, reprojects to an equal-area projection, and writes one GeoPackage plus a prep log\n\n\n3\nR/01_load_and_check.R\nR\nChecks projections, geometry validity, claim sizes, dates, and range areas\n\n\n4\nR/02_overlap_analysis.R\nR\nArea and percentage of each caribou range covered by active claims\n\n\n5\nR/03_staking_trends.R\nR\nClaims and area staked by year, by range, and in the Ring of Fire area\n\n\n6\nR/04_figures.R\nR\nPublication figures\n\n\n7\nR/05_analysis.R\nR\nTrend test, staking rate ratio, sensitivity analysis, and survival analysis for the Analysis page\n\n\n8\nqgis/ontario_claims_caribou.qgz\nQGIS\nStyled map and print layout\n\n\n\npython/00_inspect_layers.py and python/00_check_claims.py are exploratory checks that informed the cleaning decisions in step 2."
+    "text": "Step\nScript\nLanguage\nWhat it does\n\n\n\n\n1\npython/01_download_data.py\nPython\nScrapes the OGSEarth page for the current claims download links (with fallbacks), downloads and unzips all sources, and logs URL, date, size, and SHA-256 fingerprint\n\n\n2\npython/02_prepare_data.py\nPython\nCleans and standardises layers, applies data quality filters, reprojects to an equal-area projection, and writes one GeoPackage plus a prep log\n\n\n3\nR/01_load_and_check.R\nR\nChecks projections, geometry validity, claim sizes, dates, and range areas\n\n\n4\nR/02_overlap_analysis.R\nR\nArea and percentage of each caribou range covered by active claims\n\n\n5\nR/03_staking_trends.R\nR\nClaims and area staked by year, by range, and in the Ring of Fire area\n\n\n6\nR/04_figures.R\nR\nPublication figures\n\n\n7\nR/05_analysis.R\nR\nTrend test, staking rate ratio, sensitivity analysis, and survival analysis for the Analysis page\n\n\n8\nR/06_resources.R\nR\nHexagon staking map data, range-by-range summary and survival curves, and the downloadable survival chart\n\n\n9\nqgis/ontario_claims_caribou.qgz\nQGIS\nStyled map and print layout\n\n\n\npython/00_inspect_layers.py and python/00_check_claims.py are exploratory checks that informed the cleaning decisions in step 2."
   },
   {
     "objectID": "methods.html#workflow",
     "href": "methods.html#workflow",
     "title": "Methods and data",
     "section": "",
-    "text": "Step\nScript\nLanguage\nWhat it does\n\n\n\n\n1\npython/01_download_data.py\nPython\nScrapes the OGSEarth page for the current claims download links (with fallbacks), downloads and unzips all sources, and logs URL, date, size, and SHA-256 fingerprint\n\n\n2\npython/02_prepare_data.py\nPython\nCleans and standardises layers, applies data quality filters, reprojects to an equal-area projection, and writes one GeoPackage plus a prep log\n\n\n3\nR/01_load_and_check.R\nR\nChecks projections, geometry validity, claim sizes, dates, and range areas\n\n\n4\nR/02_overlap_analysis.R\nR\nArea and percentage of each caribou range covered by active claims\n\n\n5\nR/03_staking_trends.R\nR\nClaims and area staked by year, by range, and in the Ring of Fire area\n\n\n6\nR/04_figures.R\nR\nPublication figures\n\n\n7\nR/05_analysis.R\nR\nTrend test, staking rate ratio, sensitivity analysis, and survival analysis for the Analysis page\n\n\n8\nqgis/ontario_claims_caribou.qgz\nQGIS\nStyled map and print layout\n\n\n\npython/00_inspect_layers.py and python/00_check_claims.py are exploratory checks that informed the cleaning decisions in step 2."
+    "text": "Step\nScript\nLanguage\nWhat it does\n\n\n\n\n1\npython/01_download_data.py\nPython\nScrapes the OGSEarth page for the current claims download links (with fallbacks), downloads and unzips all sources, and logs URL, date, size, and SHA-256 fingerprint\n\n\n2\npython/02_prepare_data.py\nPython\nCleans and standardises layers, applies data quality filters, reprojects to an equal-area projection, and writes one GeoPackage plus a prep log\n\n\n3\nR/01_load_and_check.R\nR\nChecks projections, geometry validity, claim sizes, dates, and range areas\n\n\n4\nR/02_overlap_analysis.R\nR\nArea and percentage of each caribou range covered by active claims\n\n\n5\nR/03_staking_trends.R\nR\nClaims and area staked by year, by range, and in the Ring of Fire area\n\n\n6\nR/04_figures.R\nR\nPublication figures\n\n\n7\nR/05_analysis.R\nR\nTrend test, staking rate ratio, sensitivity analysis, and survival analysis for the Analysis page\n\n\n8\nR/06_resources.R\nR\nHexagon staking map data, range-by-range summary and survival curves, and the downloadable survival chart\n\n\n9\nqgis/ontario_claims_caribou.qgz\nQGIS\nStyled map and print layout\n\n\n\npython/00_inspect_layers.py and python/00_check_claims.py are exploratory checks that informed the cleaning decisions in step 2."
   },
   {
     "objectID": "methods.html#reproducing-the-analysis",
     "href": "methods.html#reproducing-the-analysis",
     "title": "Methods and data",
     "section": "Reproducing the analysis",
-    "text": "Reproducing the analysis\nRequirements: Miniforge (or another conda), R 4.4 or later, and QGIS (LTR) for the map.\ngit clone https://github.com/emmabranch/ontario-claims-caribou.git\ncd ontario-claims-caribou\n\n# Python: download and prepare data (about 850 MB download)\nconda env create -f environment.yml\nconda activate claims-caribou\npython python/01_download_data.py\npython python/02_prepare_data.py\n\n# R: restore package versions, then run the analysis\nRscript -e 'renv::restore()'\nRscript R/01_load_and_check.R\nRscript R/02_overlap_analysis.R\nRscript R/03_staking_trends.R\nRscript R/04_figures.R\nRscript R/05_analysis.R\nRaw and processed data are not committed (see .gitignore); the scripts recreate them. Claims change daily, so a new run will reflect the claims on the day you download them. Every run appends to data/raw/download_log.csv, so results can always be matched to a dated snapshot."
+    "text": "Reproducing the analysis\nRequirements: Miniforge (or another conda), R 4.4 or later, and QGIS (LTR) for the map.\ngit clone https://github.com/emmabranch/ontario-claims-caribou.git\ncd ontario-claims-caribou\n\n# Python: download and prepare data (about 850 MB download)\nconda env create -f environment.yml\nconda activate claims-caribou\npython python/01_download_data.py\npython python/02_prepare_data.py\n\n# R: restore package versions, then run the analysis\nRscript -e 'renv::restore()'\nRscript R/01_load_and_check.R\nRscript R/02_overlap_analysis.R\nRscript R/03_staking_trends.R\nRscript R/04_figures.R\nRscript R/05_analysis.R\nRscript R/06_resources.R\nRaw and processed data are not committed (see .gitignore); the scripts recreate them. Claims change daily, so a new run will reflect the claims on the day you download them. Every run appends to data/raw/download_log.csv, so results can always be matched to a dated snapshot."
   },
   {
     "objectID": "methods.html#data",
@@ -47,55 +47,6 @@
     "title": "Methods and data",
     "section": "Tools",
     "text": "Tools\nPython (geopandas, pyogrio, requests, BeautifulSoup), R (sf, dplyr, ggplot2, leaflet, renv), QGIS, Quarto, Git and GitHub. GitHub Copilot was used as a coding assistant; all code was reviewed, run, and checked by the author.\nCode is released under the MIT Licence. Data remain under their original licences."
-  },
-  {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "Ontario mining claims and caribou. How much of Ontario’s caribou range is staked for mining?",
-    "section": "",
-    "text": "Independent portfolio project · Python · R · QGIS · open data\n\n\nActive mining claims cover 10.6% of Ontario’s woodland caribou ranges, as of 13 November 2026. This project downloads the province’s claims data automatically, measures the overlap with each of the 14 ranges, and tracks how claim staking has changed since Ontario moved registration online in 2018.\nExplore the ranges Methods and data Code on GitHub\nBackground: one stripe per year since 2018, brighter where a larger share of newly staked land fell inside caribou range. The latest year runs to 13 November 2026."
-  },
-  {
-    "objectID": "index.html#explore-the-ranges",
-    "href": "index.html#explore-the-ranges",
-    "title": "Ontario mining claims and caribou. How much of Ontario’s caribou range is staked for mining?",
-    "section": "Explore the ranges",
-    "text": "Explore the ranges\nClick a range to see how much of it is under active claim. The dashed circle marks an illustrative Ring of Fire area (50 km around McFaulds Lake), not an official boundary."
-  },
-  {
-    "objectID": "index.html#the-map",
-    "href": "index.html#the-map",
-    "title": "Ontario mining claims and caribou. How much of Ontario’s caribou range is staked for mining?",
-    "section": "The map",
-    "text": "The map\nEvery active claim, drawn without outlines so 411,000 claims read as a single footprint. Claims cluster around the Ring of Fire, along the southern edge of the ranges, and in the northeast.\n\n\n\nActive mining claims across Ontario’s woodland caribou ranges, as of 13 November 2026.\n\n\nDownload the map as a PDF"
-  },
-  {
-    "objectID": "index.html#which-ranges-are-most-claimed",
-    "href": "index.html#which-ranges-are-most-claimed",
-    "title": "Ontario mining claims and caribou. How much of Ontario’s caribou range is staked for mining?",
-    "section": "Which ranges are most claimed?",
-    "text": "Which ranges are most claimed?\nThe Sydney range has the highest share under claim. Missisa, which contains the Ring of Fire, has the largest claimed area of any range.\n\n\n\nBar chart of the share of each caribou range under active claim, from Sydney at 31% down to James Bay at 0.5%, with all ranges at 10.6%."
-  },
-  {
-    "objectID": "index.html#how-has-staking-changed",
-    "href": "index.html#how-has-staking-changed",
-    "title": "Ontario mining claims and caribou. How much of Ontario’s caribou range is staked for mining?",
-    "section": "How has staking changed?",
-    "text": "How has staking changed?\nCounting claims that have since lapsed as well as active ones, area staked per year peaked in 2023. In most years about 40 to 46% of staked land fell inside caribou range, rising to 53% in 2021 and 60% in 2025.\n\n\n\nArea staked each year from 2018 to 2026, split into inside and outside caribou ranges. Staking peaked in 2023, and 60% of land staked in 2025 fell inside caribou range."
-  },
-  {
-    "objectID": "index.html#how-long-are-claims-kept",
-    "href": "index.html#how-long-are-claims-kept",
-    "title": "Ontario mining claims and caribou. How much of Ontario’s caribou range is staked for mining?",
-    "section": "How long are claims kept?",
-    "text": "How long are claims kept?\nClaims staked inside caribou range are kept for longer than claims elsewhere in Ontario. Following every claim staked since April 2018 to the date it was cancelled, the median time to cancellation was 3.9 years inside caribou range and 2.6 years outside. Claims inside caribou range were cancelled more slowly (hazard ratio 0.70, or 0.75 when compared only with claims staked in the same year).\nThis describes where claims are held longer. It does not show that caribou range is the reason: the comparison is not adjusted for location or for who holds the claims. See the Analysis page for the method, the survival curves, and the limitations."
-  },
-  {
-    "objectID": "index.html#about-this-project",
-    "href": "index.html#about-this-project",
-    "title": "Ontario mining claims and caribou. How much of Ontario’s caribou range is staked for mining?",
-    "section": "About this project",
-    "text": "About this project\nAn independent portfolio project inspired by WCS Canada’s Ontario Mineral Tracker. It is not affiliated with, endorsed by, or produced for WCS Canada. See Methods and data for sources, licences, processing decisions, and limitations, or the code on GitHub."
   },
   {
     "objectID": "analysis.html",
@@ -130,7 +81,7 @@
     "href": "analysis.html#how-long-are-claims-kept",
     "title": "Analysis",
     "section": "4. How long are claims kept?",
-    "text": "4. How long are claims kept?\nA survival analysis follows each claim from the day it was staked until it was cancelled. Claims still active on the download date are censored: we know they lasted at least that long. The Kaplan-Meier curves show the proportion still active over time, and a Cox proportional hazards model compares the rate of cancellation inside and outside caribou range.\n\n\n\n\n\n\n\n\n\n\n498,841 claims were followed, of which 212,074 were cancelled by the download date.\nMedian time to cancellation: inside caribou range 3.9 years, outside 2.6 years.\nHazard ratio for cancellation, inside vs outside caribou range: 0.70 (95% CI 0.69 to 0.70) crude, and 0.75 (95% CI 0.74 to 0.75) when claims are only compared with others staked in the same year. A hazard ratio below 1 means claims inside caribou range were cancelled more slowly, and so held for longer.\nThe proportional hazards test gives p &lt; 0.001. So the ratio is not constant over time, and the hazard ratio is an average over the follow-up period; the curves show how the difference changes.\nClaims are often staked and dropped in blocks, so they are not independent, and the intervals are narrower than they should be.\nThis is a description, not a cause. The comparison is not adjusted for where claims are or who holds them. Caribou range covers much of the remote north, where access and exploration costs differ from the south, and holder names were removed from this data, so the longer holding time may reflect location, access, or the type of holder rather than caribou range itself."
+    "text": "4. How long are claims kept?\nA survival analysis follows each claim from the day it was staked until it was cancelled. Claims still active on the download date are censored: we know they lasted at least that long. The Kaplan-Meier curves show the proportion still active over time, and a Cox proportional hazards model compares the rate of cancellation inside and outside caribou range.\n\n\n\n\n\n\n\n\n\n\n498,841 claims were followed, of which 212,074 were cancelled by the download date.\nMedian time to cancellation: inside caribou range 3.9 years, outside 2.6 years.\nHazard ratio for cancellation, inside vs outside caribou range: 0.70 (95% CI 0.69 to 0.70) crude, and 0.75 (95% CI 0.74 to 0.75) when claims are only compared with others staked in the same year. A hazard ratio below 1 means claims inside caribou range were cancelled more slowly, and so held for longer.\nThe proportional hazards test gives p &lt; 0.001. So the ratio is not constant over time, and the hazard ratio is an average over the follow-up period; the curves show how the difference changes.\nClaims are often staked and dropped in blocks, so they are not independent, and the intervals are narrower than they should be.\nThis is a description, not a cause. The comparison is not adjusted for where claims are or who holds them. Caribou range covers much of the remote north, where access and exploration costs differ from the south, and holder names were removed from this data, so the longer holding time may reflect location, access, or the type of holder rather than caribou range itself.\n\n\nBy caribou range\nThe same Kaplan-Meier curves for each range show whether the overall difference comes from one or two ranges or is spread across them. Ranges with few claims have short, step-like curves and should be read with care.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nRange\nClaims followed\nMedian years to cancellation (95% CI)\n\n\n\n\nSpirit\n21,128\n7.0 (7.0 to 7.0)\n\n\nLake Superior Coast\n2,118\n5.8 (4.0 to 6.4)\n\n\nKinloch\n14,863\n5.0 (5.0 to 5.0)\n\n\nSydney\n13,812\n4.0 (4.0 to 4.0)\n\n\nChurchill\n22,668\n4.0 (3.1 to 4.0)\n\n\nOzhiski\n19,892\n3.0 (3.0 to 3.0)\n\n\nNipigon\n33,765\n2.0 (2.0 to 2.0)\n\n\nBrightsand\n11,973\n2.0 (2.0 to 2.0)\n\n\nKesagami\n27,938\n2.0 (2.0 to 2.0)\n\n\nBerens\n6,612\n2.0 (2.0 to 2.0)\n\n\nSwan\n1,523\n2.0 (2.0 to 2.0)\n\n\nPagwachuan\n5,804\n2.0 (2.0 to 2.0)\n\n\nJames Bay\n1,014\n2.0 (2.0 to 2.0)\n\n\nMissisa\n61,738\nnot reached\n\n\n\n\n\n\nThe median for claims outside caribou range is 2.6 years. A range whose median is “not reached” still has more than half its claims active.\nThe overall difference is concentrated in a few ranges. Claims were held longer than outside caribou range in 7 of the 14 ranges (Sydney, Churchill, Missisa, Lake Superior Coast, Kinloch, Ozhiski, and Spirit). In the other 7, the median was no longer than outside.\nMissisa has a median that is not yet reached, and accounts for 25% of the claims followed in caribou range, so it has a large influence on the overall comparison.\nMedians fall on whole numbers of years because cancellations cluster on claim anniversaries."
   },
   {
     "objectID": "analysis.html#limitations",
@@ -138,5 +89,124 @@
     "title": "Analysis",
     "section": "Limitations",
     "text": "Limitations\n\nThese analyses use the same unofficial OGSEarth snapshot as the rest of the site, with the limitations listed on Methods and data.\nStaking dates before the 2018 MLAS conversion cannot be recovered, so all trends start in 2018.\nEach claim is assigned to the range containing a point inside it. Claims crossing a range boundary count once, on one side.\nNone of the comparisons are adjusted for location, access, or claim holder, so differences between inside and outside caribou range are descriptive.\nNothing here measures impact on caribou. These are patterns in exploration rights."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Ontario mining claims and caribou. How much caribou range is staked?",
+    "section": "",
+    "text": "Independent portfolio project · Python · R · QGIS · open data\n\n\nActive mining claims cover 10.6% of Ontario’s woodland caribou ranges, as of 13 November 2026. This project measures the overlap with each of the 14 ranges and tracks staking since Ontario moved registration online in 2018.\nExplore the ranges Methods and data Code on GitHub\nBackground: one stripe per year since 2018, brighter where a larger share of newly staked land fell inside caribou range. The latest year runs to 13 November 2026."
+  },
+  {
+    "objectID": "index.html#explore-the-ranges",
+    "href": "index.html#explore-the-ranges",
+    "title": "Ontario mining claims and caribou. How much caribou range is staked?",
+    "section": "Explore the ranges",
+    "text": "Explore the ranges\nClick a range to see how much of it is under active claim. The dashed circle marks an illustrative Ring of Fire area (50 km around McFaulds Lake), not an official boundary."
+  },
+  {
+    "objectID": "index.html#the-map",
+    "href": "index.html#the-map",
+    "title": "Ontario mining claims and caribou. How much caribou range is staked?",
+    "section": "The map",
+    "text": "The map\nEvery active claim, drawn without outlines so 411,000 claims read as a single footprint. Claims cluster around the Ring of Fire, along the southern edge of the ranges, and in the northeast.\n\n\n\nActive mining claims across Ontario’s woodland caribou ranges, as of 13 November 2026.\n\n\nDownload the map as a PDF"
+  },
+  {
+    "objectID": "index.html#which-ranges-are-most-claimed",
+    "href": "index.html#which-ranges-are-most-claimed",
+    "title": "Ontario mining claims and caribou. How much caribou range is staked?",
+    "section": "Which ranges are most claimed?",
+    "text": "Which ranges are most claimed?\nThe Sydney range has the highest share under claim. Missisa, which contains the Ring of Fire, has the largest claimed area of any range.\n\n\n\nBar chart of the share of each caribou range under active claim, from Sydney at 31% down to James Bay at 0.5%, with all ranges at 10.6%."
+  },
+  {
+    "objectID": "index.html#how-has-staking-changed",
+    "href": "index.html#how-has-staking-changed",
+    "title": "Ontario mining claims and caribou. How much caribou range is staked?",
+    "section": "How has staking changed?",
+    "text": "How has staking changed?\nSee the Staking map to step through where claims were staked each year.\nCounting claims that have since lapsed as well as active ones, area staked per year peaked in 2023. In most years about 40 to 46% of staked land fell inside caribou range, rising to 53% in 2021 and 60% in 2025.\n\n\n\nArea staked each year from 2018 to 2026, split into inside and outside caribou ranges. Staking peaked in 2023, and 60% of land staked in 2025 fell inside caribou range."
+  },
+  {
+    "objectID": "index.html#how-long-are-claims-kept",
+    "href": "index.html#how-long-are-claims-kept",
+    "title": "Ontario mining claims and caribou. How much caribou range is staked?",
+    "section": "How long are claims kept?",
+    "text": "How long are claims kept?\nClaims staked inside caribou range are kept for longer than claims elsewhere in Ontario. Following every claim staked since April 2018 to the date it was cancelled, the median time to cancellation was 3.9 years inside caribou range and 2.6 years outside. Claims inside caribou range were cancelled more slowly (hazard ratio 0.70, or 0.75 when compared only with claims staked in the same year).\nThe difference is concentrated in a few ranges: claims were held longer than outside caribou range in 7 of the 14 ranges, and most of all in Missisa, which contains the Ring of Fire, where most claims staked since 2018 are still active.\nThis describes where claims are held longer. It does not show that caribou range is the reason: the comparison is not adjusted for location or for who holds the claims. See the Analysis page for the method, the survival curves, and the limitations."
+  },
+  {
+    "objectID": "index.html#about-this-project",
+    "href": "index.html#about-this-project",
+    "title": "Ontario mining claims and caribou. How much caribou range is staked?",
+    "section": "About this project",
+    "text": "About this project\nAn independent portfolio project inspired by WCS Canada’s Ontario Mineral Tracker. It is not affiliated with, endorsed by, or produced for WCS Canada. See Methods and data for sources, licences, processing decisions, and limitations, or the code on GitHub."
+  },
+  {
+    "objectID": "staking-map.html",
+    "href": "staking-map.html",
+    "title": "Staking map",
+    "section": "",
+    "text": "Each hexagon is about 10 km across. Its colour shows the area of mining claims staked inside it in the year selected, counting claims that have since been cancelled as well as those still active. Caribou ranges are outlined in lavender. Press Play, or drag the slider, to move through the years.\nhex      = FileAttachment(\"outputs/web/staking_hex.geojson\").json()\nrangesGJ = FileAttachment(\"outputs/web/caribou_ranges.geojson\").json()\nprovGJ   = FileAttachment(\"outputs/web/province.geojson\").json()\n\nyears = d3.range(2018, 2027)\n\n// Year slider with a Play button\nviewof year = {\n  const form = html`&lt;form class=\"year-player\"&gt;\n    &lt;button type=\"button\" name=\"play\" class=\"btn btn-sm btn-accent\"&gt;Play&lt;/button&gt;\n    &lt;input type=\"range\" name=\"r\" min=\"2018\" max=\"2026\" step=\"1\" value=\"2018\" aria-label=\"Year\"&gt;\n    &lt;output name=\"o\" class=\"year-label\"&gt;2018&lt;/output&gt;\n  &lt;/form&gt;`;\n  let timer = null;\n  const set = y =&gt; { form.r.value = y; form.o.value = y + (y === 2018 ? \" (from 10 April)\" : y === 2026 ? \" (to date)\" : \"\"); form.value = y; form.dispatchEvent(new Event(\"input\", {bubbles: true})); };\n  form.r.oninput = e =&gt; { e.stopPropagation(); set(+form.r.value); };\n  form.play.onclick = () =&gt; {\n    if (timer) { clearInterval(timer); timer = null; form.play.textContent = \"Play\"; return; }\n    form.play.textContent = \"Pause\";\n    if (+form.r.value === 2026) set(2018);\n    timer = setInterval(() =&gt; {\n      const y = +form.r.value + 1;\n      if (y &gt; 2026) { clearInterval(timer); timer = null; form.play.textContent = \"Play\"; return; }\n      set(y);\n    }, 1100);\n  };\n  invalidation.then(() =&gt; clearInterval(timer));\n  set(2018);\n  return form;\n}\nmaxKm2 = d3.max(hex.features, f =&gt; d3.max(years, y =&gt; f.properties[\"y\" + y] ?? 0))\ncolour = d3.scaleSequentialSqrt(\n  d3.interpolateRgbBasis([\"#F3EEE3\", \"#21C900\", \"#126F00\", \"#111111\"])\n).domain([0, maxKm2])\n\nyearTotals = years.map(y =&gt; ({\n  year: y,\n  inside:  d3.sum(hex.features.filter(f =&gt; f.properties.in_range),  f =&gt; f.properties[\"y\" + y] ?? 0),\n  outside: d3.sum(hex.features.filter(f =&gt; !f.properties.in_range), f =&gt; f.properties[\"y\" + y] ?? 0)\n}))\nthisYear = yearTotals.find(d =&gt; d.year === year)\nhtml`&lt;p class=\"map-caption\"&gt;&lt;strong&gt;${year}${year === 2026 ? \" to date\" : \"\"}:&lt;/strong&gt;\n  about ${d3.format(\",.0f\")(thisYear.inside + thisYear.outside)} km² staked,\n  ${d3.format(\".0%\")(thisYear.inside / (thisYear.inside + thisYear.outside))} of it inside caribou range.&lt;/p&gt;`\n{\n  const k = \"y\" + year;\n  const shown = hex.features.filter(f =&gt; (f.properties[k] ?? 0) &gt; 0);\n  return Plot.plot({\n    width,\n    height: Math.round(width * 0.95),\n    projection: {type: \"conic-equal-area\", parallels: [44, 53], rotate: [85, 0], domain: provGJ},\n    marks: [\n      Plot.geo(provGJ, {fill: \"#ffffff\", stroke: \"#111111\", strokeWidth: 1}),\n      Plot.geo(shown, {fill: d =&gt; colour(d.properties[k]), stroke: \"none\",\n                       title: d =&gt; `${d3.format(\",.1f\")(d.properties[k])} km² staked in ${year}`}),\n      Plot.geo(rangesGJ, {fill: \"none\", stroke: \"#D0ACFD\", strokeWidth: 1.6}),\n      Plot.geo(rangesGJ, {fill: \"none\", stroke: \"#111111\", strokeWidth: 0.4, strokeOpacity: 0.6})\n    ]\n  });\n}\nPlot.legend({color: {type: \"sqrt\", domain: [0, maxKm2], interpolate: d3.interpolateRgbBasis([\"#F3EEE3\", \"#21C900\", \"#126F00\", \"#111111\"])},\n             label: \"Area staked in the hexagon that year (km²)\", width: 360})"
+  },
+  {
+    "objectID": "staking-map.html#staking-inside-and-outside-caribou-range-by-year",
+    "href": "staking-map.html#staking-inside-and-outside-caribou-range-by-year",
+    "title": "Staking map",
+    "section": "Staking inside and outside caribou range, by year",
+    "text": "Staking inside and outside caribou range, by year\nThe dashed line marks the year shown on the map.\n\nPlot.plot({\n  width,\n  height: 260,\n  marginLeft: 56,\n  x: {label: null, tickFormat: \"d\"},\n  y: {label: \"Area staked (km²)\", grid: true, tickFormat: \"~s\"},\n  color: {domain: [\"Inside caribou range\", \"Outside caribou range\"], range: [\"#126F00\", \"#D0ACFD\"], legend: true},\n  marks: [\n    Plot.barY(yearTotals.flatMap(d =&gt; [\n      {year: d.year, where: \"Inside caribou range\", km2: d.inside},\n      {year: d.year, where: \"Outside caribou range\", km2: d.outside}\n    ]), {x: \"year\", y: \"km2\", fill: \"where\", stroke: \"#111111\", strokeWidth: 0.5,\n         title: d =&gt; `${d.year}, ${d.where}: ${d3.format(\",.0f\")(d.km2)} km²`}),\n    Plot.ruleX([year], {stroke: \"#111111\", strokeWidth: 2, strokeDasharray: \"4,3\"}),\n    Plot.ruleY([0])\n  ]\n})"
+  },
+  {
+    "objectID": "staking-map.html#reading-this-map",
+    "href": "staking-map.html#reading-this-map",
+    "title": "Staking map",
+    "section": "Reading this map",
+    "text": "Reading this map\n\nStaking, not the footprint at one time. Land that was staked, dropped, and staked again counts in each year it was staked.\nClaims are placed by a point inside each claim. A claim crossing a hexagon or range edge counts once, in the hexagon that holds that point. Hexagons are assigned to inside or outside caribou range by their centre.\n2018 starts on 10 April, when Ontario moved claim registration online, and 2026 runs to the download date (13 November 2026).\nA mining claim is not a mine. A claim gives the right to explore for minerals, and most claims never lead to a mine.\n\nData: Ontario Ministry of Energy and Mines, OGSEarth (MLAS operational data, unofficial version); Ontario Ministry of the Environment, Conservation and Parks, Caribou Range Boundary. Code: R/06_resources.R."
+  },
+  {
+    "objectID": "resources.html",
+    "href": "resources.html",
+    "title": "Resources",
+    "section": "",
+    "text": "Everything on this page comes from the same analysis as the rest of the site, using mining claims data downloaded on 13 November 2026. Claims change daily, so please quote that date with any figure."
+  },
+  {
+    "objectID": "resources.html#key-numbers",
+    "href": "resources.html#key-numbers",
+    "title": "Resources",
+    "section": "Key numbers",
+    "text": "Key numbers\n\n10.6% of Ontario’s woodland caribou ranges were under active mining claims: about 50,900 km² of 482,000 km².\nThe Sydney range was the most heavily claimed, at 31% of its area. Missisa, which contains the Ring of Fire, had the largest claimed area, about 13,900 km².\nStaking peaked in 2023, with about 28,600 km² staked that year, counting claims since cancelled.\nIn 2025, 60% of the area staked fell inside caribou range, and caribou range was staked at 2.2 times the rate per km² of the rest of Ontario (which includes land not open for staking).\nClaims inside caribou range were kept longer: a median of 3.9 years from staking to cancellation, against 2.6 years outside (hazard ratio 0.70). The difference is concentrated in a few ranges, especially Missisa (which contains the Ring of Fire), where most claims staked since 2018 are still active. This is descriptive and not adjusted for location or claim holder."
+  },
+  {
+    "objectID": "resources.html#charts",
+    "href": "resources.html#charts",
+    "title": "Resources",
+    "section": "Charts",
+    "text": "Charts\nHigh-resolution PNG files. Each chart includes its data sources and the snapshot date.\n\nShare of each caribou range under active claim\nArea staked per year, inside and outside caribou range\nHow long claims are kept, inside and outside caribou range\nMap of active claims across the caribou ranges (PDF)\n\nFor staking year by year, see the interactive Staking map."
+  },
+  {
+    "objectID": "resources.html#tables",
+    "href": "resources.html#tables",
+    "title": "Resources",
+    "section": "Tables",
+    "text": "Tables\nCSV files, one row per range or year.\n\nRange-by-range summary: area, area under active claim, share under claim, median time to cancellation, and claims staked in each year, for each of the 14 ranges.\nStaking by year: claims and area staked each year, inside and outside caribou range.\nStaking by range and year\nShare of each range under claim\n\nThe analysis results behind the Analysis page are in the outputs/tables folder on GitHub.\n\n\n\nCaribou ranges, from most to least claimed. Median time to cancellation covers claims staked from 10 April 2018; data as of 13 November 2026 .\n\n\n\n\n\n\n\n\nRange\nArea (km²)\nUnder active claim\nMedian years to cancellation\n\n\n\n\nSydney\n7,515\n31.0%\n4.0\n\n\nChurchill\n21,377\n21.2%\n4.0\n\n\nMissisa\n69,818\n20.0%\nnot reached\n\n\nLake Superior Coast\n3,760\n18.4%\n5.8\n\n\nNipigon\n38,684\n13.8%\n2.0\n\n\nKinloch\n26,831\n13.3%\n5.0\n\n\nBrightsand\n22,229\n12.7%\n2.0\n\n\nOzhiski\n38,809\n11.6%\n3.0\n\n\nSpirit\n46,712\n11.6%\n7.0\n\n\nKesagami\n47,600\n9.2%\n2.0\n\n\nBerens\n28,037\n4.3%\n2.0\n\n\nSwan\n25,077\n3.4%\n2.0\n\n\nPagwachuan\n45,265\n2.4%\n2.0\n\n\nJames Bay\n60,555\n0.5%\n2.0"
+  },
+  {
+    "objectID": "resources.html#terms-in-plain-words",
+    "href": "resources.html#terms-in-plain-words",
+    "title": "Resources",
+    "section": "Terms in plain words",
+    "text": "Terms in plain words\n\nMining claim\n\nA registered right to explore for minerals on an area of land. It is not permission to build a mine, and most claims never lead to one.\n\nStaking\n\nRegistering a new claim. Since 10 April 2018, claims in Ontario have been registered online through the Mining Lands Administration System (MLAS), and older claims were converted into that system on that date.\n\nActive and cancelled claims\n\nActive claims are still held on the download date. Cancelled claims have lapsed or been given up. Counting both shows staking activity over time, not just the claims that survived.\n\nCaribou range\n\nOne of the 14 management ranges for woodland caribou in Ontario’s caribou recovery strategy. The “Discontinuous Distribution” zone is not one of these ranges and is not included unless stated.\n\nSnapshot date\n\nThe day the claims data were downloaded (13 November 2026). Every figure describes the claims on that day."
+  },
+  {
+    "objectID": "resources.html#reusing-this-material",
+    "href": "resources.html#reusing-this-material",
+    "title": "Resources",
+    "section": "Reusing this material",
+    "text": "Reusing this material\n\nCharts and tables on this page: free to reuse under CC BY 4.0. Please credit “Emma Branch, Source to Sea Data”, and include the snapshot date.\nUnderlying data: mining claims data are © King’s Printer for Ontario, published by the Ontario Ministry of Energy and Mines as an unofficial version for viewing purposes (official claim information is in the MLAS Map Viewer). Caribou range boundaries are from the Ontario Ministry of the Environment, Conservation and Parks under the Open Government Licence – Ontario.\nCode: MIT licence, on GitHub.\n\nSuggested citation: Branch, E. (2026). Ontario mining claims and caribou ranges. Source to Sea Data. https://emmabranch.github.io/ontario-claims-caribou/ (claims data as of 13 November 2026)."
+  },
+  {
+    "objectID": "resources.html#questions-or-specific-numbers",
+    "href": "resources.html#questions-or-specific-numbers",
+    "title": "Resources",
+    "section": "Questions or specific numbers",
+    "text": "Questions or specific numbers\nIf you need a figure for a particular range or time period, or want to check how something was calculated, email emma.branch@gmail.com.\nThis is an independent project. It is not affiliated with, endorsed by, or produced for WCS Canada or the Government of Ontario."
   }
 ]
