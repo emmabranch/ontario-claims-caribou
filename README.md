@@ -71,7 +71,8 @@ Every filtering step and count is recorded in [`docs/data_prep_log.md`](docs/dat
 | 5 | `R/03_staking_trends.R` | R | Claims and area staked by year, by range, and in the Ring of Fire area |
 | 6 | `R/04_figures.R` | R | Publication figures |
 | 7 | `R/05_analysis.R` | R | Trend test, staking rate ratio, sensitivity analysis, and survival analysis for the Analysis page |
-| 8 | `qgis/ontario_claims_caribou.qgz` | QGIS | Styled map and print layout |
+| 8 | `R/06_resources.R` | R | Hexagon staking map data, range-by-range summary and survival curves, and the downloadable survival chart |
+| 9 | `qgis/ontario_claims_caribou.qgz` | QGIS | Styled map and print layout |
 
 `python/00_inspect_layers.py` and `python/00_check_claims.py` are exploratory checks that informed the cleaning decisions in step 2.
 
@@ -115,6 +116,7 @@ Rscript R/02_overlap_analysis.R
 Rscript R/03_staking_trends.R
 Rscript R/04_figures.R
 Rscript R/05_analysis.R
+Rscript R/06_resources.R
 ```
 
 Raw and processed data are not committed (see `.gitignore`); the scripts recreate them. Claims change daily, so a new run will reflect the claims on the day you download them. Every run appends to `data/raw/download_log.csv`, so results can always be matched to a dated snapshot.

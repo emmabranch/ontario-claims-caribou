@@ -15,6 +15,8 @@ by_year <- read_csv(here("outputs", "tables", "staking_by_year.csv"), show_col_t
 cox     <- read_csv(here("outputs", "tables", "analysis_survival_cox.csv"), show_col_types = FALSE)
 cox_crude <- filter(cox, model == "Crude")
 cox_strat <- filter(cox, model != "Crude")
+rng_sum   <- read_csv(here("outputs", "tables", "range_summary.csv"), show_col_types = FALSE)
+n_longer  <- sum(is.na(rng_sum$median_years) | rng_sum$median_years > cox_crude$median_outside_years)
 
 all_ranges <- filter(overlap, range_name == "All ranges")
 top_range  <- overlap |> filter(range_name != "All ranges") |> slice_max(pct_claimed, n = 1)
@@ -58,9 +60,9 @@ cat(stripes_html)
 
 [Independent portfolio project · Python · R · QGIS · open data]{.eyebrow}
 
-# Ontario mining claims and caribou. [How much of Ontario's caribou range is staked for mining?]{.accent}
+# Ontario mining claims and caribou. [How much caribou range is staked?]{.accent}
 
-Active mining claims cover `r round(all_ranges$pct_claimed, 1)`% of Ontario's woodland caribou ranges, as of `r as_of_txt`. This project downloads the province's claims data automatically, measures the overlap with each of the 14 ranges, and tracks how claim staking has changed since Ontario moved registration online in 2018.
+Active mining claims cover `r round(all_ranges$pct_claimed, 1)`% of Ontario's woodland caribou ranges, as of `r as_of_txt`. This project measures the overlap with each of the 14 ranges and tracks staking since Ontario moved registration online in 2018.
 
 [Explore the ranges](#explore-the-ranges){.btn .btn-accent} [Methods and data](methods.qmd){.btn .btn-ghost} [Code on GitHub](https://github.com/emmabranch/ontario-claims-caribou){.btn .btn-ghost}
 
@@ -118,7 +120,7 @@ ring_of_fire <- st_read(gpkg, layer = "ring_of_fire_area", quiet = TRUE) |>
   st_transform(4326)
 
 pal <- colorBin(
-  palette = c("#fde0c5", "#f9b98a", "#f08a4b", "#d95f02", "#8c3a00"),
+  palette = c("#E9F7DF", "#A6E58A", "#21C900", "#126F00", "#0b2a06"),   # project greens, light to dark
   domain  = ranges$pct_claimed,
   bins    = c(0, 5, 10, 15, 20, 35)
 )
@@ -165,6 +167,8 @@ The `r top_range$range_name` range has the highest share under claim. Missisa, w
 
 ## How has staking changed?
 
+See the [Staking map](staking-map.qmd) to step through where claims were staked each year.
+
 Counting claims that have since lapsed as well as active ones, area staked per year peaked in 2023. In most years about 40 to 46% of staked land fell inside caribou range, rising to 53% in 2021 and `r round(pct_2025)`% in 2025.
 
 ![Area staked each year from 2018 to 2026, split into inside and outside caribou ranges. Staking peaked in 2023, and 60% of land staked in 2025 fell inside caribou range.](outputs/figures/fig2_staking_by_year.png){fig-alt="Stacked bar chart of area staked per year, inside and outside caribou ranges, 2018 to 2026."}
@@ -172,6 +176,8 @@ Counting claims that have since lapsed as well as active ones, area staked per y
 ## How long are claims kept?
 
 Claims staked inside caribou range are kept for longer than claims elsewhere in Ontario. Following every claim staked since April 2018 to the date it was cancelled, the median time to cancellation was `r round(cox_crude$median_inside_years, 1)` years inside caribou range and `r round(cox_crude$median_outside_years, 1)` years outside. Claims inside caribou range were cancelled more slowly (hazard ratio `r sprintf("%.2f", cox_crude$hazard_ratio)`, or `r sprintf("%.2f", cox_strat$hazard_ratio)` when compared only with claims staked in the same year).
+
+The difference is concentrated in a few ranges: claims were held longer than outside caribou range in `r n_longer` of the 14 ranges, and most of all in Missisa, which contains the Ring of Fire, where most claims staked since 2018 are still active.
 
 This describes where claims are held longer. It does not show that caribou range is the reason: the comparison is not adjusted for location or for who holds the claims. See the [Analysis](analysis.qmd#how-long-are-claims-kept) page for the method, the survival curves, and the limitations.
 

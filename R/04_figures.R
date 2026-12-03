@@ -4,9 +4,9 @@
 #   1. Share of each caribou range under active mining claims
 #   2. Area staked per year, inside and outside caribou ranges
 #
-# Colours match the QGIS map: burnt orange = claims inside caribou range,
-# warm grey = everything else (de-emphasised on purpose). Fonts, background,
-# and outlines come from the shared brand kit (R/theme_eb.R).
+# Colours are the project's own: forest green = claims inside caribou range,
+# lavender = everything else. Fonts, background, and outlines come from the
+# shared brand kit (R/theme_eb.R).
 # Outputs: outputs/figures/fig1_range_overlap.png
 #          outputs/figures/fig2_staking_by_year.png
 # =============================================================================
@@ -19,8 +19,8 @@ library(here)
 source(here("R", "theme_eb.R"))
 eb_use("ontario-claims-caribou")
 
-claim_orange <- "#D95F02"         # claims, as on the QGIS map
-other_grey   <- eb_col$context    # everything else
+claim_orange <- "#126F00"         # claims: the project forest green (name kept so the code below is unchanged)
+other_grey   <- "#D0ACFD"         # everything else: the project lavender
 ink          <- eb_col$ink
 ink_muted    <- eb_col$muted
 

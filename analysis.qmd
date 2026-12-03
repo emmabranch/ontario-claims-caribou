@@ -21,6 +21,8 @@ rr      <- tab("analysis_rate_ratio.csv")
 sens    <- tab("analysis_sensitivity_overlap.csv")
 km      <- tab("analysis_survival_km.csv")
 cox     <- tab("analysis_survival_cox.csv")
+km_rng  <- if (file.exists(here("outputs", "tables", "analysis_survival_by_range.csv"))) tab("analysis_survival_by_range.csv") else NULL
+rng_sum <- if (file.exists(here("outputs", "tables", "range_summary.csv"))) tab("range_summary.csv") else NULL
 by_year <- tab("staking_by_year.csv")
 
 # Project colours: forest green (main), lavender (pop), bright green (light)
@@ -154,7 +156,63 @@ hr_txt  <- function(x) paste0(f2(x$hazard_ratio), " (95% CI ", ci(x$lower, x$upp
 - Hazard ratio for cancellation, inside vs outside caribou range: `r hr_txt(c_crude)` crude, and `r hr_txt(c_strat)` when claims are only compared with others staked in the same year. A hazard ratio below 1 means claims inside caribou range were cancelled more slowly, and so held for longer.
 - The proportional hazards test gives `r pval(c_crude$ph_test_p)`. `r if (c_crude$ph_test_p < 0.05) "So the ratio is not constant over time, and the hazard ratio is an average over the follow-up period; the curves show how the difference changes." else "There is no evidence that the ratio changes over time."`
 - Claims are often staked and dropped in blocks, so they are not independent, and the intervals are narrower than they should be.
+
 - **This is a description, not a cause.** The comparison is not adjusted for where claims are or who holds them. Caribou range covers much of the remote north, where access and exploration costs differ from the south, and holder names were removed from this data, so the longer holding time may reflect location, access, or the type of holder rather than caribou range itself.
+
+### By caribou range
+
+The same Kaplan-Meier curves for each range show whether the overall difference comes from one or two ranges or is spread across them. Ranges with few claims have short, step-like curves and should be read with care.
+
+```{r}
+#| label: km-by-range
+#| fig-height: 7.5
+#| fig-width: 10
+#| fig-alt: "Kaplan-Meier curves of the proportion of claims still active by years since staking, one small panel for each of the 14 caribou ranges, with the curve for claims outside caribou range repeated in each panel for comparison."
+if (!is.null(km_rng)) {
+  outside <- km |> filter(where == "Outside caribou range") |> select(years, still_active)
+  order_r <- rng_sum |> arrange(desc(pct_claimed)) |> pull(range_name)
+  ggplot(km_rng |> mutate(range_name = factor(range_name, order_r)), aes(years, still_active)) +
+    geom_step(data = tidyr::crossing(outside, range_name = factor(order_r, order_r)),
+              colour = ink, linewidth = 0.5, linetype = "dashed") +
+    geom_step(colour = proj_green, linewidth = 0.9) +
+    facet_wrap(~ range_name, ncol = 5) +
+    scale_x_continuous("Years since staking", breaks = c(0, 4, 8)) +
+    scale_y_continuous("Proportion still active", labels = percent, limits = c(0, 1), breaks = c(0, 0.5, 1)) +
+    labs(caption = "Green: claims in each range. Dashed: all claims outside caribou range, repeated in each panel. Ranges ordered from most to least claimed.") +
+    theme_eb() +
+    theme(strip.text = element_text(face = "bold", hjust = 0, size = 9), panel.spacing = unit(0.8, "lines"))
+}
+```
+
+```{r}
+#| label: km-by-range-table
+if (!is.null(rng_sum)) {
+  knitr::kable(
+    rng_sum |> arrange(desc(median_years)) |>
+      transmute(Range = range_name,
+                `Claims followed` = comma(claims_followed),
+                `Median years to cancellation (95% CI)` = if_else(is.na(median_years), "not reached",
+                  paste0(f1(median_years), " (", f1(median_lower), " to ", f1(median_upper), ")"))),
+    align = "lrr")
+}
+```
+
+```{r}
+#| label: by-range-text
+if (!is.null(rng_sum)) {
+  out_med <- c_crude$median_outside_years
+  longer  <- rng_sum |> filter(is.na(median_years) | median_years > out_med)
+  notlong <- rng_sum |> filter(!is.na(median_years) & median_years <= out_med)
+  nr      <- rng_sum |> filter(is.na(median_years))
+  share_nr <- sum(nr$claims_followed) / sum(rng_sum$claims_followed)
+  listify <- function(x) if (length(x) <= 1) x else paste0(paste(head(x, -1), collapse = ", "), ", and ", tail(x, 1))
+}
+```
+
+- The median for claims outside caribou range is `r med_txt(c_crude$median_outside_years)`. A range whose median is "not reached" still has more than half its claims active.
+- **The overall difference is concentrated in a few ranges.** Claims were held longer than outside caribou range in `r nrow(longer)` of the 14 ranges (`r listify(longer$range_name)`). In the other `r nrow(notlong)`, the median was no longer than outside.
+- `r if (nrow(nr) > 0) paste0("**", listify(nr$range_name), "** has a median that is not yet reached, and accounts for ", round(100 * share_nr), "% of the claims followed in caribou range, so it has a large influence on the overall comparison.") else ""`
+- Medians fall on whole numbers of years because cancellations cluster on claim anniversaries.
 
 ## Limitations
 

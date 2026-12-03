@@ -1,0 +1,124 @@
+---
+title: "Staking map"
+subtitle: "Where mining claims were staked in Ontario each year, 2018 to 2026"
+---
+
+Each hexagon is about 10 km across. Its colour shows the area of mining claims staked inside it in the year selected, counting claims that have since been cancelled as well as those still active. Caribou ranges are outlined in lavender. Press **Play**, or drag the slider, to move through the years.
+
+```{ojs}
+//| echo: false
+hex      = FileAttachment("outputs/web/staking_hex.geojson").json()
+rangesGJ = FileAttachment("outputs/web/caribou_ranges.geojson").json()
+provGJ   = FileAttachment("outputs/web/province.geojson").json()
+
+years = d3.range(2018, 2027)
+
+// Year slider with a Play button
+viewof year = {
+  const form = html`<form class="year-player">
+    <button type="button" name="play" class="btn btn-sm btn-accent">Play</button>
+    <input type="range" name="r" min="2018" max="2026" step="1" value="2018" aria-label="Year">
+    <output name="o" class="year-label">2018</output>
+  </form>`;
+  let timer = null;
+  const set = y => { form.r.value = y; form.o.value = y + (y === 2018 ? " (from 10 April)" : y === 2026 ? " (to date)" : ""); form.value = y; form.dispatchEvent(new Event("input", {bubbles: true})); };
+  form.r.oninput = e => { e.stopPropagation(); set(+form.r.value); };
+  form.play.onclick = () => {
+    if (timer) { clearInterval(timer); timer = null; form.play.textContent = "Play"; return; }
+    form.play.textContent = "Pause";
+    if (+form.r.value === 2026) set(2018);
+    timer = setInterval(() => {
+      const y = +form.r.value + 1;
+      if (y > 2026) { clearInterval(timer); timer = null; form.play.textContent = "Play"; return; }
+      set(y);
+    }, 1100);
+  };
+  invalidation.then(() => clearInterval(timer));
+  set(2018);
+  return form;
+}
+```
+
+```{ojs}
+//| echo: false
+// Shared colour scale for every year, so years can be compared:
+// paper, bright green, forest green, ink (the project ramp)
+maxKm2 = d3.max(hex.features, f => d3.max(years, y => f.properties["y" + y] ?? 0))
+colour = d3.scaleSequentialSqrt(
+  d3.interpolateRgbBasis(["#F3EEE3", "#21C900", "#126F00", "#111111"])
+).domain([0, maxKm2])
+
+yearTotals = years.map(y => ({
+  year: y,
+  inside:  d3.sum(hex.features.filter(f => f.properties.in_range),  f => f.properties["y" + y] ?? 0),
+  outside: d3.sum(hex.features.filter(f => !f.properties.in_range), f => f.properties["y" + y] ?? 0)
+}))
+thisYear = yearTotals.find(d => d.year === year)
+```
+
+```{ojs}
+//| echo: false
+html`<p class="map-caption"><strong>${year}${year === 2026 ? " to date" : ""}:</strong>
+  about ${d3.format(",.0f")(thisYear.inside + thisYear.outside)} km² staked,
+  ${d3.format(".0%")(thisYear.inside / (thisYear.inside + thisYear.outside))} of it inside caribou range.</p>`
+```
+
+```{ojs}
+//| echo: false
+{
+  const k = "y" + year;
+  const shown = hex.features.filter(f => (f.properties[k] ?? 0) > 0);
+  return Plot.plot({
+    width,
+    height: Math.round(width * 0.95),
+    projection: {type: "conic-equal-area", parallels: [44, 53], rotate: [85, 0], domain: provGJ},
+    marks: [
+      Plot.geo(provGJ, {fill: "#ffffff", stroke: "#111111", strokeWidth: 1}),
+      Plot.geo(shown, {fill: d => colour(d.properties[k]), stroke: "none",
+                       title: d => `${d3.format(",.1f")(d.properties[k])} km² staked in ${year}`}),
+      Plot.geo(rangesGJ, {fill: "none", stroke: "#D0ACFD", strokeWidth: 1.6}),
+      Plot.geo(rangesGJ, {fill: "none", stroke: "#111111", strokeWidth: 0.4, strokeOpacity: 0.6})
+    ]
+  });
+}
+```
+
+```{ojs}
+//| echo: false
+Plot.legend({color: {type: "sqrt", domain: [0, maxKm2], interpolate: d3.interpolateRgbBasis(["#F3EEE3", "#21C900", "#126F00", "#111111"])},
+             label: "Area staked in the hexagon that year (km²)", width: 360})
+```
+
+## Staking inside and outside caribou range, by year
+
+The dashed line marks the year shown on the map.
+
+```{ojs}
+//| echo: false
+Plot.plot({
+  width,
+  height: 260,
+  marginLeft: 56,
+  x: {label: null, tickFormat: "d"},
+  y: {label: "Area staked (km²)", grid: true, tickFormat: "~s"},
+  color: {domain: ["Inside caribou range", "Outside caribou range"], range: ["#126F00", "#D0ACFD"], legend: true},
+  marks: [
+    Plot.barY(yearTotals.flatMap(d => [
+      {year: d.year, where: "Inside caribou range", km2: d.inside},
+      {year: d.year, where: "Outside caribou range", km2: d.outside}
+    ]), {x: "year", y: "km2", fill: "where", stroke: "#111111", strokeWidth: 0.5,
+         title: d => `${d.year}, ${d.where}: ${d3.format(",.0f")(d.km2)} km²`}),
+    Plot.ruleX([year], {stroke: "#111111", strokeWidth: 2, strokeDasharray: "4,3"}),
+    Plot.ruleY([0])
+  ]
+})
+```
+
+## Reading this map
+
+- **Staking, not the footprint at one time.** Land that was staked, dropped, and staked again counts in each year it was staked.
+- **Claims are placed by a point inside each claim.** A claim crossing a hexagon or range edge counts once, in the hexagon that holds that point. Hexagons are assigned to inside or outside caribou range by their centre.
+- **2018 starts on 10 April**, when Ontario moved claim registration online, and **2026 runs to the download date** (13 November 2026).
+- **A mining claim is not a mine.** A claim gives the right to explore for minerals, and most claims never lead to a mine.
+
+Data: Ontario Ministry of Energy and Mines, OGSEarth (MLAS operational data, unofficial version); Ontario Ministry of the Environment, Conservation and Parks, Caribou Range Boundary. Code: `R/06_resources.R`.

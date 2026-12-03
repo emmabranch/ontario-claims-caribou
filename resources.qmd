@@ -1,0 +1,103 @@
+---
+title: "Resources"
+subtitle: "Key numbers, charts, and tables from this project, free to reuse with credit"
+---
+
+```{r}
+#| label: setup
+#| include: false
+library(dplyr)
+library(readr)
+library(here)
+
+tab <- function(f) read_csv(here("outputs", "tables", f), show_col_types = FALSE)
+overlap <- tab("range_overlap.csv")
+by_year <- tab("staking_by_year.csv")
+cox     <- tab("analysis_survival_cox.csv") |> filter(model == "Crude")
+rr      <- tab("analysis_rate_ratio.csv")
+summ    <- tab("range_summary.csv")
+
+all_r   <- filter(overlap, range_name == "All ranges")
+top     <- overlap |> filter(range_name != "All ranges") |> slice_max(pct_claimed, n = 1)
+missisa <- filter(overlap, range_name == "Missisa")
+rr25    <- filter(rr, issue_year == 2025)
+as_of   <- as.Date(overlap$claims_as_of[1])
+as_of_txt <- paste(as.integer(format(as_of, "%d")), format(as_of, "%B %Y"))
+peak    <- slice_max(by_year, area_staked_km2, n = 1)
+num <- function(x, r = 0) format(round(x, r), big.mark = ",", trim = TRUE)
+```
+
+Everything on this page comes from the same analysis as the rest of the site, using mining claims data downloaded on **`r as_of_txt`**. Claims change daily, so please quote that date with any figure.
+
+## Key numbers
+
+- **`r round(all_r$pct_claimed, 1)`% of Ontario's woodland caribou ranges** were under active mining claims: about `r num(all_r$claimed_km2, -2)` km² of `r num(all_r$range_km2, -3)` km².
+- **The `r top$range_name` range** was the most heavily claimed, at `r round(top$pct_claimed)`% of its area. **Missisa**, which contains the Ring of Fire, had the largest claimed area, about `r num(missisa$claimed_km2, -2)` km².
+- **Staking peaked in `r peak$issue_year`**, with about `r num(peak$area_staked_km2, -2)` km² staked that year, counting claims since cancelled.
+- **In 2025, `r round(by_year$pct_area_in_ranges[by_year$issue_year == 2025])`% of the area staked fell inside caribou range**, and caribou range was staked at `r sprintf("%.1f", rr25$rate_ratio)` times the rate per km² of the rest of Ontario (which includes land not open for staking).
+- **Claims inside caribou range were kept longer:** a median of `r sprintf("%.1f", cox$median_inside_years)` years from staking to cancellation, against `r sprintf("%.1f", cox$median_outside_years)` years outside (hazard ratio `r sprintf("%.2f", cox$hazard_ratio)`). The difference is concentrated in a few ranges, especially Missisa (which contains the Ring of Fire), where most claims staked since 2018 are still active. This is descriptive and not adjusted for location or claim holder.
+
+## Charts
+
+High-resolution PNG files. Each chart includes its data sources and the snapshot date.
+
+- [Share of each caribou range under active claim](outputs/figures/fig1_range_overlap.png){download="ontario_claims_caribou_ranges.png"}
+- [Area staked per year, inside and outside caribou range](outputs/figures/fig2_staking_by_year.png){download="ontario_claims_staking_by_year.png"}
+- [How long claims are kept, inside and outside caribou range](outputs/figures/fig3_survival.png){download="ontario_claims_survival.png"}
+- [Map of active claims across the caribou ranges (PDF)](outputs/maps/ontario_claims_caribou_map.pdf)
+
+For staking year by year, see the interactive [Staking map](staking-map.qmd).
+
+## Tables
+
+CSV files, one row per range or year.
+
+- [Range-by-range summary](outputs/tables/range_summary.csv){download="range_summary.csv"}: area, area under active claim, share under claim, median time to cancellation, and claims staked in each year, for each of the 14 ranges.
+- [Staking by year](outputs/tables/staking_by_year.csv){download="staking_by_year.csv"}: claims and area staked each year, inside and outside caribou range.
+- [Staking by range and year](outputs/tables/staking_by_range_year.csv){download="staking_by_range_year.csv"}
+- [Share of each range under claim](outputs/tables/range_overlap.csv){download="range_overlap.csv"}
+
+The analysis results behind the [Analysis](analysis.qmd) page are in the [`outputs/tables`](https://github.com/emmabranch/ontario-claims-caribou/tree/main/outputs/tables) folder on GitHub.
+
+```{r}
+#| label: summary-table
+knitr::kable(
+  summ |> transmute(Range = range_name,
+                    `Area (km²)` = num(range_km2),
+                    `Under active claim` = paste0(sprintf("%.1f", pct_claimed), "%"),
+                    `Median years to cancellation` = if_else(is.na(median_years), "not reached", sprintf("%.1f", median_years))),
+  align = "lrrr",
+  caption = paste("Caribou ranges, from most to least claimed. Median time to cancellation covers claims staked from 10 April 2018; data as of", as_of_txt, ".")
+)
+```
+
+## Terms in plain words
+
+Mining claim
+: A registered right to explore for minerals on an area of land. It is not permission to build a mine, and most claims never lead to one.
+
+Staking
+: Registering a new claim. Since 10 April 2018, claims in Ontario have been registered online through the Mining Lands Administration System (MLAS), and older claims were converted into that system on that date.
+
+Active and cancelled claims
+: Active claims are still held on the download date. Cancelled claims have lapsed or been given up. Counting both shows staking activity over time, not just the claims that survived.
+
+Caribou range
+: One of the 14 management ranges for woodland caribou in Ontario's caribou recovery strategy. The "Discontinuous Distribution" zone is not one of these ranges and is not included unless stated.
+
+Snapshot date
+: The day the claims data were downloaded (`r as_of_txt`). Every figure describes the claims on that day.
+
+## Reusing this material
+
+- **Charts and tables** on this page: free to reuse under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Please credit "Emma Branch, Source to Sea Data", and include the snapshot date.
+- **Underlying data:** mining claims data are © King's Printer for Ontario, published by the Ontario Ministry of Energy and Mines as an unofficial version for viewing purposes (official claim information is in the MLAS Map Viewer). Caribou range boundaries are from the Ontario Ministry of the Environment, Conservation and Parks under the Open Government Licence – Ontario.
+- **Code:** MIT licence, on [GitHub](https://github.com/emmabranch/ontario-claims-caribou).
+
+**Suggested citation:** Branch, E. (2026). *Ontario mining claims and caribou ranges.* Source to Sea Data. https://emmabranch.github.io/ontario-claims-caribou/ (claims data as of `r as_of_txt`).
+
+## Questions or specific numbers
+
+If you need a figure for a particular range or time period, or want to check how something was calculated, email [emma.branch@gmail.com](mailto:emma.branch@gmail.com).
+
+This is an independent project. It is not affiliated with, endorsed by, or produced for WCS Canada or the Government of Ontario.
