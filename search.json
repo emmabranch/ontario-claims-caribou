@@ -74,7 +74,7 @@
     "href": "analysis.html#sensitivity-analysis",
     "title": "Analysis",
     "section": "3. Sensitivity analysis",
-    "text": "3. Sensitivity analysis\nThe main overlap results exclude Ontario’s “Discontinuous Distribution” zone, where caribou occur in scattered, smaller groups (see Methods and data). This repeats the overlap with that zone included.\n\n\n\n\n\n\n\n\n\n\n\nArea\nArea (km²)\nUnder active claim (km²)\nShare under claim\n\n\n\n\nMain: 14 ranges\n482,269\n50,946\n10.6%\n\n\nDiscontinuous Distribution zone only\n29,975\n5,095\n17.0%\n\n\nSensitivity: 14 ranges plus the Discontinuous Distribution zone\n512,243\n56,042\n10.9%\n\n\n\n\n\n\nIncluding the zone changes the share of caribou habitat under active claim from 10.6% to 10.9%. The zone on its own has 17.0% under claim.\nThe trend test in section 1 was also repeated with the partial years 2018 and 2026 included, and with 2025 left out (see the table in section 1)."
+    "text": "3. Sensitivity analysis\nThe main overlap results exclude Ontario’s “Discontinuous Distribution” zone, where caribou occur in scattered, smaller groups (see Methods). This repeats the overlap with that zone included.\n\n\n\n\n\n\n\n\n\n\n\nArea\nArea (km²)\nUnder active claim (km²)\nShare under claim\n\n\n\n\nMain: 14 ranges\n482,269\n50,946\n10.6%\n\n\nDiscontinuous Distribution zone only\n29,975\n5,095\n17.0%\n\n\nSensitivity: 14 ranges plus the Discontinuous Distribution zone\n512,243\n56,042\n10.9%\n\n\n\n\n\n\nIncluding the zone changes the share of caribou habitat under active claim from 10.6% to 10.9%. The zone on its own has 17.0% under claim.\nThe trend test in section 1 was also repeated with the partial years 2018 and 2026 included, and with 2025 left out (see the table in section 1)."
   },
   {
     "objectID": "analysis.html#how-long-are-claims-kept",
@@ -88,14 +88,14 @@
     "href": "analysis.html#limitations",
     "title": "Analysis",
     "section": "Limitations",
-    "text": "Limitations\n\nThese analyses use the same unofficial OGSEarth snapshot as the rest of the site, with the limitations listed on Methods and data.\nStaking dates before the 2018 MLAS conversion cannot be recovered, so all trends start in 2018.\nEach claim is assigned to the range containing a point inside it. Claims crossing a range boundary count once, on one side.\nNone of the comparisons are adjusted for location, access, or claim holder, so differences between inside and outside caribou range are descriptive.\nNothing here measures impact on caribou. These are patterns in exploration rights."
+    "text": "Limitations\n\nThese analyses use the same unofficial OGSEarth snapshot as the rest of the site, with the limitations listed on the Methods page.\nStaking dates before the 2018 MLAS conversion cannot be recovered, so all trends start in 2018.\nEach claim is assigned to the range containing a point inside it. Claims crossing a range boundary count once, on one side.\nNone of the comparisons are adjusted for location, access, or claim holder, so differences between inside and outside caribou range are descriptive.\nNothing here measures impact on caribou. These are patterns in exploration rights."
   },
   {
     "objectID": "index.html",
     "href": "index.html",
     "title": "Ontario mining claims and caribou. How much caribou range is staked?",
     "section": "",
-    "text": "Independent portfolio project · Python · R · QGIS · open data\n\n\nActive mining claims cover 10.6% of Ontario’s woodland caribou ranges, as of 13 November 2026. This project measures the overlap with each of the 14 ranges and tracks staking since Ontario moved registration online in 2018.\nExplore the ranges Methods and data Code on GitHub\nBackground: one stripe per year since 2018, brighter where a larger share of newly staked land fell inside caribou range. The latest year runs to 13 November 2026."
+    "text": "Portfolio project · Python · R · QGIS · open data\n\n\nActive mining claims cover 10.6% of Ontario’s woodland caribou ranges, as of 13 November 2026. This project measures the overlap with each of the 14 ranges and tracks staking since Ontario moved registration online in 2018.\nExplore the ranges Methods Code on GitHub\nBackground: one stripe per year since 2018, brighter where a larger share of newly staked land fell inside caribou range. The latest year runs to 13 November 2026."
   },
   {
     "objectID": "index.html#explore-the-ranges",
