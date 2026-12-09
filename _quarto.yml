@@ -29,10 +29,10 @@ website:
         text: Staking map
       - href: analysis.qmd
         text: Analysis
+      - href: methods.qmd
+        text: Methods
       - href: resources.qmd
         text: Resources
-      - href: methods.qmd
-        text: Methods and data
     right:
       - icon: github
         href: https://github.com/emmabranch/ontario-claims-caribou

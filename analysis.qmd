@@ -100,7 +100,7 @@ ggplot(rr_year, aes(factor(issue_year), rate_ratio)) +
 
 ## 3. Sensitivity analysis
 
-The main overlap results exclude Ontario's "Discontinuous Distribution" zone, where caribou occur in scattered, smaller groups (see [Methods and data](methods.qmd)). This repeats the overlap with that zone included.
+The main overlap results exclude Ontario's "Discontinuous Distribution" zone, where caribou occur in scattered, smaller groups (see [Methods](methods.qmd)). This repeats the overlap with that zone included.
 
 ```{r}
 #| label: sens-table
@@ -216,7 +216,7 @@ if (!is.null(rng_sum)) {
 
 ## Limitations
 
-- These analyses use the same unofficial OGSEarth snapshot as the rest of the site, with the limitations listed on [Methods and data](methods.qmd).
+- These analyses use the same unofficial OGSEarth snapshot as the rest of the site, with the limitations listed on the [Methods](methods.qmd) page.
 - Staking dates before the 2018 MLAS conversion cannot be recovered, so all trends start in 2018.
 - Each claim is assigned to the range containing a point inside it. Claims crossing a range boundary count once, on one side.
 - None of the comparisons are adjusted for location, access, or claim holder, so differences between inside and outside caribou range are descriptive.

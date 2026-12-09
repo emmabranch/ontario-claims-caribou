@@ -58,13 +58,13 @@ cat(stripes_html)
 
 :::: {.hero-inner}
 
-[Independent portfolio project · Python · R · QGIS · open data]{.eyebrow}
+[Portfolio project · Python · R · QGIS · open data]{.eyebrow}
 
 # Ontario mining claims and caribou. [How much caribou range is staked?]{.accent}
 
 Active mining claims cover `r round(all_ranges$pct_claimed, 1)`% of Ontario's woodland caribou ranges, as of `r as_of_txt`. This project measures the overlap with each of the 14 ranges and tracks staking since Ontario moved registration online in 2018.
 
-[Explore the ranges](#explore-the-ranges){.btn .btn-accent} [Methods and data](methods.qmd){.btn .btn-ghost} [Code on GitHub](https://github.com/emmabranch/ontario-claims-caribou){.btn .btn-ghost}
+[Explore the ranges](#explore-the-ranges){.btn .btn-accent} [Methods](methods.qmd){.btn .btn-ghost} [Code on GitHub](https://github.com/emmabranch/ontario-claims-caribou){.btn .btn-ghost}
 
 [Background: one stripe per year since `r min(yrs$issue_year)`, brighter where a larger share of newly staked land fell inside caribou range. The latest year runs to `r as_of_txt`.]{.hero-note}
 
