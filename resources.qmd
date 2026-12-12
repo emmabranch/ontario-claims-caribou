@@ -25,6 +25,27 @@ as_of   <- as.Date(overlap$claims_as_of[1])
 as_of_txt <- paste(as.integer(format(as_of, "%d")), format(as_of, "%B %Y"))
 peak    <- slice_max(by_year, area_staked_km2, n = 1)
 num <- function(x, r = 0) format(round(x, r), big.mark = ",", trim = TRUE)
+
+# Missisa range: claims staked by year, still active, and staking rate ratios
+mis_summ  <- filter(summ, range_name == "Missisa")
+mis_year  <- tab("staking_by_range_year.csv") |> filter(range_name == "Missisa")
+mis_rr    <- tab("analysis_missisa_rate_ratio.csv")
+mis_rr25  <- filter(mis_rr, issue_year == 2025)
+mis_pool  <- filter(mis_rr, analysis != "By year")
+mis_25    <- filter(mis_year, issue_year == 2025)
+mis_prev  <- mis_year |> filter(issue_year < 2025) |> slice_max(claims, n = 1)
+mis_active_pct <- 100 * (mis_summ$claims_followed - mis_summ$cancelled) / mis_summ$claims_followed
+# Alt text for the Missisa chart, built from the table so it stays correct when the data are refreshed
+mis_peaks <- mis_year |> filter(issue_year < 2025) |> slice_max(claims, n = 2) |> arrange(issue_year)
+mis_alt <- paste0(
+  "Bar chart of mining claims staked each year in the Missisa caribou range, ",
+  min(mis_year$issue_year), " to ", max(mis_year$issue_year), ". Before 2025 the highest years were ",
+  mis_peaks$issue_year[1], " (", num(mis_peaks$claims[1]), " claims) and ",
+  mis_peaks$issue_year[2], " (", num(mis_peaks$claims[2]), "). Staking jumped to ",
+  num(mis_25$claims), " claims in 2025. ", num(tail(mis_year$claims, 1)), " claims were staked in ",
+  max(mis_year$issue_year), " up to ", as_of_txt, "."
+)
+ci <- function(d) sprintf("%.1f (95%% CI %.1f to %.1f)", d$rate_ratio, d$lower, d$upper)
 ```
 
 Everything on this page comes from the same analysis as the rest of the site, using mining claims data downloaded on **`r as_of_txt`**. Claims change daily, so please quote that date with any figure.
@@ -36,6 +57,27 @@ Everything on this page comes from the same analysis as the rest of the site, us
 - **Staking peaked in `r peak$issue_year`**, with about `r num(peak$area_staked_km2, -2)` km² staked that year, counting claims since cancelled.
 - **In 2025, `r round(by_year$pct_area_in_ranges[by_year$issue_year == 2025])`% of the area staked fell inside caribou range**, and caribou range was staked at `r sprintf("%.1f", rr25$rate_ratio)` times the rate per km² of the rest of Ontario (which includes land not open for staking).
 - **Claims inside caribou range were kept longer:** a median of `r sprintf("%.1f", cox$median_inside_years)` years from staking to cancellation, against `r sprintf("%.1f", cox$median_outside_years)` years outside (hazard ratio `r sprintf("%.2f", cox$hazard_ratio)`). The difference is concentrated in a few ranges, especially Missisa (which contains the Ring of Fire), where most claims staked since 2018 are still active. This is descriptive and not adjusted for location or claim holder.
+
+## The Missisa range
+
+Missisa, in the Far North, contains the Ring of Fire. It has the largest area under active claim of the 14 ranges.
+
+- **Largest claimed area:** about `r num(missisa$claimed_km2, -2)` km² under active claim, `r round(missisa$pct_claimed)`% of the range.
+- **Claims are being held:** of the `r num(mis_summ$claims_followed)` claims staked in Missisa since 10 April 2018, `r num(mis_summ$cancelled)` had been cancelled by the snapshot date, so about `r round(mis_active_pct)`% were still active. Too few have been cancelled to estimate a median time to cancellation.
+- **2025 surge:** `r num(mis_25$claims)` claims (about `r num(mis_25$area_km2, -1)` km²) were staked in Missisa in 2025, `r round(100 * mis_25$claims / sum(mis_year$claims))`% of all its claims since 2018 and `r sprintf("%.1f", mis_25$claims / mis_prev$claims)` times the previous high of `r num(mis_prev$claims)` in `r mis_prev$issue_year`.
+- **Staking rate ratio:** in 2025, Missisa was staked at `r round(1000 * mis_rr25$missisa / mis_rr25$missisa_km2)` claims per 1,000 km², against `r round(1000 * mis_rr25$outside / mis_rr25$outside_km2)` in Ontario outside the caribou ranges: a rate ratio of `r ci(mis_rr25)`. Pooled over the full years 2019 to 2025, the rate ratio was `r ci(mis_pool)`.
+
+Claims are often staked in blocks rather than one at a time, so the yearly confidence intervals are too narrow. The pooled estimate allows for this, and its wider interval reflects how much staking varies from year to year. The comparison area includes land not open for staking, and these are counts of exploration rights, not of habitat disturbance.
+
+- [Claims staked each year in the Missisa range](outputs/figures/fig4_missisa_staking.png){download="ontario_claims_missisa_staking.png"} (PNG)
+- [Missisa staking rate ratios by year](outputs/tables/analysis_missisa_rate_ratio.csv){download="missisa_rate_ratio.csv"} (CSV)
+
+```{r}
+#| label: missisa-chart
+#| echo: false
+#| fig-alt: !expr mis_alt
+knitr::include_graphics("outputs/figures/fig4_missisa_staking.png")
+```
 
 ## Charts
 

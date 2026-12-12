@@ -8,6 +8,9 @@
 #   2. Staking rate ratio: claims staked per 1,000 km2 inside the caribou
 #      ranges compared with the rest of Ontario, each year and pooled
 #      (quasi-Poisson with an area offset).
+#   2b. Missisa staking rate ratio: the same comparison for the Missisa range
+#      alone (which contains the Ring of Fire) against the rest of Ontario
+#      outside the caribou ranges, each year and pooled.
 #   3. Sensitivity analysis: (a) overlap with the "Discontinuous Distribution"
 #      zone included; (b) the trend test with the partial years 2018 and 2026
 #      added back.
@@ -20,7 +23,8 @@
 # st_point_on_surface().
 #
 # Outputs (outputs/tables/): analysis_share_trend.csv, analysis_rate_ratio.csv,
-#   analysis_sensitivity_overlap.csv, analysis_survival_km.csv,
+#   analysis_missisa_rate_ratio.csv, analysis_sensitivity_overlap.csv,
+#   analysis_survival_km.csv,
 #   analysis_survival_cox.csv
 # =============================================================================
 
@@ -128,6 +132,49 @@ rate_out <- bind_rows(rate |> mutate(analysis = "By year"), pooled) |>
   mutate(range_km2 = range_km2, outside_km2 = outside_km2)
 write_csv(rate_out, here("outputs", "tables", "analysis_rate_ratio.csv"))
 
+# ---- 2b. Missisa staking rate ratio, against the rest of Ontario ---------------
+# Same method as section 2, for the Missisa range alone. The comparison area is
+# Ontario outside all 14 caribou ranges (as in section 2), so the other ranges
+# are left out of both sides. Claims are staked in blocks rather than one at a
+# time, so the by-year Poisson intervals are too narrow; the pooled
+# quasi-Poisson model allows for that overdispersion.
+missisa     <- filter(ranges, range_name == "Missisa")
+missisa_km2 <- km2(missisa)
+claims_df$in_missisa <- lengths(st_intersects(pts, missisa)) > 0
+
+missisa_rate <- claims_df |>
+  group_by(issue_year) |>
+  summarise(missisa = sum(in_missisa), outside = sum(!in_range), .groups = "drop") |>
+  mutate(
+    rate_missisa = 1000 * missisa / missisa_km2,    # claims per 1,000 km2
+    rate_outside = 1000 * outside / outside_km2,
+    rate_ratio   = rate_missisa / rate_outside,
+    lower = exp(log(rate_ratio) - 1.96 * sqrt(1 / missisa + 1 / outside)),
+    upper = exp(log(rate_ratio) + 1.96 * sqrt(1 / missisa + 1 / outside)),
+    partial_year = issue_year %in% c(2018, as.integer(format(as_of, "%Y")))
+  ) |>
+  arrange(issue_year)
+
+# Pooled over the full years, with year effects and overdispersion
+long_m <- missisa_rate |>
+  filter(issue_year %in% full_years) |>
+  select(issue_year, missisa, outside) |>
+  pivot_longer(c(missisa, outside), names_to = "where", values_to = "claims") |>
+  mutate(area  = if_else(where == "missisa", missisa_km2, outside_km2),
+         where = factor(where, levels = c("outside", "missisa")))
+m_rr_m <- glm(claims ~ where + factor(issue_year) + offset(log(area)), data = long_m, family = quasipoisson())
+s_rr_m <- summary(m_rr_m)$coefficients["wheremissisa", ]
+pooled_m <- tibble(
+  issue_year = NA_integer_, analysis = "Pooled 2019 to 2025 (quasi-Poisson)",
+  rate_ratio = exp(s_rr_m[["Estimate"]]),
+  lower = exp(s_rr_m[["Estimate"]] - qt(0.975, m_rr_m$df.residual) * s_rr_m[["Std. Error"]]),
+  upper = exp(s_rr_m[["Estimate"]] + qt(0.975, m_rr_m$df.residual) * s_rr_m[["Std. Error"]]),
+  dispersion = summary(m_rr_m)$dispersion
+)
+missisa_out <- bind_rows(missisa_rate |> mutate(analysis = "By year"), pooled_m) |>
+  mutate(missisa_km2 = missisa_km2, outside_km2 = outside_km2, claims_as_of = as_of)
+write_csv(missisa_out, here("outputs", "tables", "analysis_missisa_rate_ratio.csv"))
+
 # ---- 3. Sensitivity analysis: discontinuous distribution zone -----------------
 active_v <- st_make_valid(active)
 footprint_in <- function(zone) {
@@ -194,5 +241,6 @@ write_csv(cox_out, here("outputs", "tables", "analysis_survival_cox.csv"))
 # ---- Console summary ---------------------------------------------------------
 cat("\n==== Share staked inside caribou range: trend ====\n"); print(share_trend, width = Inf)
 cat("\n==== Staking rate ratio, inside vs outside ====\n");   print(rate_out |> select(issue_year, analysis, rate_ratio, lower, upper), n = Inf)
+cat("\n==== Missisa staking rate ratio ====\n");              print(missisa_out |> select(issue_year, analysis, missisa, rate_ratio, lower, upper), n = Inf)
 cat("\n==== Overlap sensitivity ====\n");                    print(sens_overlap, width = Inf)
 cat("\n==== Survival: time to cancellation ====\n");          print(cox_out, width = Inf)
