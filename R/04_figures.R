@@ -3,12 +3,15 @@
 # Publication figures from the summary tables (no spatial data needed):
 #   1. Share of each caribou range under active mining claims
 #   2. Area staked per year, inside and outside caribou ranges
+#   4. Claims staked per year in the Missisa range (Figure 3, the survival
+#      curves, is drawn in 06_resources.R)
 #
 # Colours are the project's own: forest green = claims inside caribou range,
 # lavender = everything else. Fonts, background, and outlines come from the
 # shared brand kit (R/theme_eb.R).
 # Outputs: outputs/figures/fig1_range_overlap.png
 #          outputs/figures/fig2_staking_by_year.png
+#          outputs/figures/fig4_missisa_staking.png
 # =============================================================================
 
 library(dplyr)
@@ -110,4 +113,40 @@ fig2 <- ggplot(staked_long, aes(x = year_label, y = km2, fill = where)) +
   theme(panel.grid.major.x = element_blank())
 
 ggsave(here("outputs", "figures", "fig2_staking_by_year.png"), fig2,
+       width = 8, height = 5.5, dpi = 300, device = ragg::agg_png)
+
+# ---- Figure 4: claims staked per year in the Missisa range --------------------
+# Counts from 03_staking_trends.R (active plus cancelled claims, MLAS
+# conversions excluded). The subtitle quotes the 2025 rate ratio against
+# Ontario outside the caribou ranges, from 05_analysis.R.
+missisa_year <- read_csv(here("outputs", "tables", "staking_by_range_year.csv"), show_col_types = FALSE) |>
+  filter(range_name == "Missisa") |>
+  left_join(select(by_year, issue_year, partial_year), by = "issue_year") |>
+  mutate(year_label = ifelse(partial_year, paste0(issue_year, "*"), as.character(issue_year)))
+
+missisa_rr <- read_csv(here("outputs", "tables", "analysis_missisa_rate_ratio.csv"), show_col_types = FALSE)
+rr_2025    <- filter(missisa_rr, issue_year == 2025)
+share_2025 <- 100 * missisa_year$claims[missisa_year$issue_year == 2025] / sum(missisa_year$claims)
+
+fig4 <- ggplot(missisa_year, aes(x = year_label, y = claims)) +
+  geom_col(fill = claim_orange, colour = ink, linewidth = 0.3, width = 0.7) +
+  geom_text(aes(label = scales::comma(claims)), vjust = -0.5, size = 3, colour = ink) +
+  scale_y_continuous(labels = scales::label_comma(),
+                     expand = expansion(mult = c(0, 0.1))) +
+  labs(
+    title    = "Mining claims staked each year in the Missisa caribou range",
+    subtitle = paste0(
+      "Missisa contains the Ring of Fire. ", sprintf("%.0f%%", share_2025),
+      " of its claims since 2018 were staked in 2025, when it was staked at\n",
+      sprintf("%.1f", rr_2025$rate_ratio), " times the rate per km\u00b2 of Ontario outside the caribou ranges."
+    ),
+    x = NULL, y = "Claims staked",
+    caption = paste0(source_note,
+                     "\nIncludes claims that have since lapsed. * Partial years: 2018 from MLAS launch (10 April); 2026 to ", as_of,
+                     ".\nClaims converted into MLAS on 10 April 2018 are excluded.")
+  ) +
+  theme_claims() +
+  theme(panel.grid.major.x = element_blank())
+
+ggsave(here("outputs", "figures", "fig4_missisa_staking.png"), fig4,
        width = 8, height = 5.5, dpi = 300, device = ragg::agg_png)
