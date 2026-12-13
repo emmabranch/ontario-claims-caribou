@@ -1,5 +1,7 @@
 # Mining claims across Ontario's woodland caribou ranges
 
+[![Monthly build check](https://github.com/emmabranch/ontario-claims-caribou/actions/workflows/monthly-check.yml/badge.svg)](https://github.com/emmabranch/ontario-claims-caribou/actions/workflows/monthly-check.yml)
+
 An automated, reproducible workflow that downloads Ontario's mining claims data, measures how much of each woodland caribou range is covered by active claims, and tracks how claim staking has changed since online staking began in 2018.
 
 **Live site:** https://emmabranch.github.io/ontario-claims-caribou/ · **More projects:** [github.com/emmabranch](https://github.com/emmabranch)
